@@ -487,6 +487,10 @@ button.r4:not(.on):hover,button.r4:not(.on):focus-visible{opacity:.7}
 .nx .tiles div{background:#1A202B;border:1px solid rgba(242,200,102,.35);border-radius:10px;padding:7px 4px;text-align:center}
 .nx .tiles small{display:block;font-size:11px;color:#AEB6C4;font-weight:700}.nx .tiles b{font-size:16px;color:#F7DC93;font-weight:900}
 .notes .nhelp{font-size:12px;color:var(--mute);line-height:1.5;padding:6px 0 2px;border-top:1px dashed var(--line);margin-top:6px}
+#seenbox .cdl{flex:1 1 auto;min-width:0;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seenbox .cdr code{flex:0 0 auto}
+.card h3 .cdlink{float:right;flex:0 0 auto;white-space:nowrap;align-self:center;margin:-2px 0 0 auto;font:inherit;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--gold2);cursor:pointer;letter-spacing:0}
+.card h3 .cdlink:hover{border-color:var(--gold2)}
 body.locked #root{visibility:hidden}
 #whopop input{font:inherit;font-size:17px;font-weight:900;letter-spacing:.18em;text-align:center;text-transform:uppercase;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
 #whopop input::placeholder{letter-spacing:0;font-weight:500;opacity:.6}
@@ -749,9 +753,9 @@ function personRow(list,j,isFree){var p=list+'.'+j,r=get(p);
     E(p+'.role','role'+(/부팀장/.test(r.role)?' lead':/팀장/.test(r.role)?' cap':''))+
     '<button type="button" class="face" data-face="'+r.id+'" aria-label="프로필 사진">'+faceHtml(r)+'</button>'+
     '<span class="nmw">'+E(p+'.name','name')+r4(r)+'</span>'+msum(r.id)+'<button type="button" class="mini" data-mis="'+r.id+'">+임무</button>'+del(list,j)+'</div>'}
-function freeCard(){return '<div class="card free" data-card="free"><h3>'+cgrip('free')+E('freeTitle')+'</h3><div class="rows">'+S.free.map(function(r,j){return personRow('free',j,true)}).join('')+'</div>'+add('free','free','프리롤 추가')+'</div>'}
+function freeCard(){return '<div class="card free" data-card="free"><h3>'+cgrip('free')+E('freeTitle')+cdBtn('F')+'</h3><div class="rows">'+S.free.map(function(r,j){return personRow('free',j,true)}).join('')+'</div>'+add('free','free','프리롤 추가')+'</div>'}
 function teamCard(i){var t=S.teams[i],p='teams.'+i;
-  return '<div class="card t'+t.c+(chipTeam===t.c?' picked':'')+'" data-team="'+i+'" data-card="team:'+t.c+'"><h3>'+cgrip('team:'+t.c)+E(p+'.name')+'</h3><div class="rows">'+
+  return '<div class="card t'+t.c+(chipTeam===t.c?' picked':'')+'" data-team="'+i+'" data-card="team:'+t.c+'"><h3>'+cgrip('team:'+t.c)+E(p+'.name')+cdBtn(t.c)+'</h3><div class="rows">'+
     t.rows.map(function(r,j){return personRow(p+'.rows',j,false)}).join('')+'</div>'+add(p+'.rows','row','인원 추가')+(t.shared?'<button class="add" type="button" data-mis="T:'+t.c+'">+ 팀 공통 임무카드</button>':'<button class="add" type="button" data-tcopy="'+i+'">팀장 임무카드를 팀원에게 복사</button>')+'</div>'}
 function pairs(list,chip){return S[list].map(function(r,j){var c=chip?teamOf(r[0]):'';
   return '<div class="pair" data-li="'+list+'|'+j+'"><span class="grip" data-ldrag="'+list+'|'+j+'" title="끌어서 순서 바꾸기">⠿</span><span class="k'+(chip?' chipk':'')+'">'+(chip?'<span class="chip '+c+'">'+E(list+'.'+j+'.0')+'</span>':E(list+'.'+j+'.0'))+'</span>'+E(list+'.'+j+'.1','v')+del(list,j)+'</div>'}).join('')}
@@ -864,13 +868,25 @@ function askCode(br){var h='<form id="whoform"><b>팀 코드를 입력해주세�
     if(!v){er.textContent=tt('팀 코드를 입력해 주세요.');return}er.textContent=tt('확인 중…');code=v;
     loadWeek(week).then(function(){if(locked){code='';if(document.getElementById('whoerr'))document.getElementById('whoerr').textContent=tt('코드가 맞지 않습니다.');return}
       try{localStorage.setItem('sw-code',v)}catch(x){}render();var b2=wp.classList.contains('bright');if(!me)askWho(b2);else whoOut()}).catch(function(){code='';if(document.getElementById('whoerr'))document.getElementById('whoerr').textContent=tt('서버에 연결하지 못했습니다.')})})}
+var teamCodes=null,codesBusy=false;
+function cdLabel(c){return c.label==='프리롤'||c.label==='대체'?c.label:c.label+'팀'}
+function cdLead(c){var n='';if(c.team==='F')return '';S.teams.forEach(function(t){if(t.c===c.team)t.rows.forEach(function(r){if(!n&&r.role==='팀장'&&r.name)n=r.name})});return n}
+function cdUrl(c){return location.origin+location.pathname+'?c='+c.code}
+function cdFetch(){if(codesBusy||!admin||!token)return;codesBusy=true;apiPost({action:'codes',token:token}).then(function(d){codesBusy=false;if(d.ok){teamCodes=d.codes;if(!editing)render()}}).catch(function(){codesBusy=false})}
+function cdBtn(T){if(!admin||editing)return '';if(!teamCodes){cdFetch();return ''}return '<button class="cdlink" type="button" data-cdlink="'+T+'" title="이 팀 링크 복사">🔗 링크</button>'}
+function cdCopy(t,ok,fail){var d=function(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');document.body.removeChild(a);r?ok():fail()}catch(x){fail()}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,d);else d()}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cdlink]');if(!b||!teamCodes)return;e.preventDefault();e.stopPropagation();
+  var c=teamCodes.filter(function(x){return x.team===b.getAttribute('data-cdlink')})[0];if(!c)return;
+  cdCopy(cdUrl(c),function(){toast(cdLabel(c)+' 링크를 복사했습니다. 붙여 넣어 보내 주세요.')},function(){toast('복사하지 못했습니다. ⋯ 메뉴의 팀 코드에서 복사해 주세요.')})},true);
 function showCodes(){apiPost({action:'codes',token:token}).then(function(d){if(!d.ok){if(d.error==='auth'){dropAdmin();render()}toast('팀 코드를 불러오지 못했습니다.');return}
   var bx=document.createElement('div');bx.id='seenbox';document.body.appendChild(bx);
-  function draw(cs){var base=location.origin+location.pathname;
+  function draw(cs){var base=location.origin+location.pathname;teamCodes=cs;
     bx.innerHTML='<div class="sbx"><b>팀 코드</b><p class="sbs">팀마다 자기 코드만 알려 주세요. 코드를 넣은 사람은 그 팀 편성만 볼 수 있습니다. "링크 복사"는 코드가 들어 있는 주소라, 눌러서 들어오면 코드를 따로 넣지 않아도 됩니다.</p>'+
-      cs.map(function(c,i){return '<div class="cdr"><span class="cdt">'+esc(c.label==='프리롤'||c.label==='대체'?c.label:c.label+'팀')+'</span><code>'+esc(c.code)+'</code><button class="btn" type="button" data-cp="'+i+'">링크 복사</button></div>'}).join('')+
-      '<div class="fr"><button class="btn" type="button" id="cdnew">새 코드 뽑기</button><button class="btn primary" type="button" id="sbclose">닫기</button></div></div>';
-    $('sbclose').onclick=function(){bx.parentNode.removeChild(bx)};
+      cs.map(function(c,i){return '<div class="cdr"><span class="cdt">'+esc(c.label==='프리롤'||c.label==='대체'?c.label:c.label+'팀')+'</span><code>'+esc(c.code)+'</code><span class="cdl">'+esc(cdLead(c))+'</span><button class="btn" type="button" data-cp="'+i+'">링크 복사</button></div>'}).join('')+
+      '<div class="fr"><button class="btn" type="button" id="cdall">전체 복사</button><button class="btn" type="button" id="cdnew">새 코드 뽑기</button><button class="btn primary" type="button" id="sbclose">닫기</button></div></div>';
+    $('sbclose').onclick=function(){bx.parentNode.removeChild(bx);if(!editing)render()};
+    $('cdall').onclick=function(){var b=this,t=cs.map(function(c){var l=cdLead(c);return cdLabel(c)+(l?' (팀장 '+l+')':'')+'\n'+base+'?c='+c.code}).join('\n\n');cdCopy(t,function(){b.textContent='전체 복사됨'},function(){toast('복사하지 못했습니다.')})};
     Array.prototype.forEach.call(bx.querySelectorAll('[data-cp]'),function(b){b.onclick=function(){var c=cs[+b.getAttribute('data-cp')],t=base+'?c='+c.code;
       (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='복사됨'},function(){window.prompt&&0;b.textContent=t})}});
     var armed=false;$('cdnew').onclick=function(){if(!armed){armed=true;this.textContent='정말 바꿀까요? 지금 코드는 모두 못 쓰게 됩니다';return}this.disabled=true;
@@ -1135,7 +1151,7 @@ function showSeen(){apiPost({action:'seenList',token:token,week:week}).then(func
     $('sbclose').onclick=function(){bx.parentNode.removeChild(bx)};bx.onclick=function(e){if(e.target===bx)bx.parentNode.removeChild(bx)}}).catch(function(){toast('서버에 연결하지 못했습니다.')})}
 function loadWeek(w){return apiPost({action:'load',week:w||'',token:admin?token:null,code:code}).then(function(d){
   if(!d.ok){if(d.error==='code'){setLocked(true);render();return d}throw d}setLocked(false);myTeam=d.team||'';if(d.empty){weeks=d.weeks||[];if(!week)week=d.week||todayName();DRAFT='sw-draft:'+week;renderBar();return d}useState(d);return d})}
-function dropAdmin(){admin=false;token=null;try{sessionStorage.removeItem('sw-admin');sessionStorage.removeItem('sw-token')}catch(e){}}
+function dropAdmin(){admin=false;token=null;teamCodes=null;try{sessionStorage.removeItem('sw-admin');sessionStorage.removeItem('sw-token')}catch(e){}}
 
 function buildDoc(){
   var json=JSON.stringify(S).replace(/</g,'\\u003c');
