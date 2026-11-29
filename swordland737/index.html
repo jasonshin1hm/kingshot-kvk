@@ -856,9 +856,13 @@ function noteItem(list,i){var en=lang==='en'&&!editing,v=String((en&&enOf(list+'
 var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>INTRO_GAP&&!admin&&!editing&&window.top===window.self){try{localStorage.removeItem('sw-intro-t')}catch(e){}location.reload()}});
 /* ---- 팀 코드: 코드(또는 관리자 로그인)가 있어야 서버가 편성을 내려주고, 코드의 팀 분량만 받음 ---- */
 var code='',locked=false,BLANK=JSON.stringify(S);
-try{code=localStorage.getItem('sw-code')||'';var qc=new URLSearchParams(location.search).get('c');if(qc){code=qc.replace(/[\s-]/g,'').toUpperCase();localStorage.setItem('sw-code',code);history.replaceState(null,'',location.pathname)}}catch(e){}
+/* 주소의 ?c=코드 는 지우지 않고 남겨 둠(다른 브라우저로 넘기거나 주소를 복사해도 코드가 따라가게). 기억해 둔 코드로 열었을 때도 주소에 붙여 줌 */
+function urlCode(v){try{var u=new URL(location.href);if(v)u.searchParams.set('c',v);else u.searchParams.delete('c');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}}
+try{code=localStorage.getItem('sw-code')||''}catch(e){}
+try{var qc=new URLSearchParams(location.search).get('c');if(qc){code=qc.replace(/[\s-]/g,'').toUpperCase();try{localStorage.setItem('sw-code',code)}catch(e){}}}catch(e){}
+if(code)urlCode(code);
 function setLocked(v){if(v&&!locked){S=JSON.parse(BLANK);migrate();me=null;sel=null}locked=v;document.body.classList.toggle('locked',v)}
-function forgetCode(){code='';try{localStorage.removeItem('sw-code')}catch(e){}}
+function forgetCode(){code='';try{localStorage.removeItem('sw-code')}catch(e){}urlCode('')}
 function askCode(br){var h='<form id="whoform"><b>팀 코드를 입력해주세요</b><span class="whohint">팀장에게 받은 코드를 넣으면 우리 팀 편성이 열립니다.</span><label for="codein" class="vh">팀 코드</label><input id="codein" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" placeholder="'+tt('팀 코드')+'"><p id="whoerr" role="alert"></p><div class="fr"><button class="btn" type="button" id="wholang">'+(lang==='en'?'한국어':'English')+'</button><button class="btn" type="button" id="whoadm">관리자</button><button class="btn primary" type="submit">확인</button></div></form>';
   var of0=document.getElementById('whoform');if(of0)of0.parentNode.removeChild(of0);if(br&&wp.querySelector('#emb'))wp.insertAdjacentHTML('beforeend',h);else{wp.className='';wp.innerHTML=h}wp.hidden=false;applyLang(wp);
   if(br)requestAnimationFrame(function(){requestAnimationFrame(function(){wp.classList.add('ready')})});
@@ -867,7 +871,7 @@ function askCode(br){var h='<form id="whoform"><b>팀 코드를 입력해주세�
   document.getElementById('whoform').addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('whoerr'),v=document.getElementById('codein').value.replace(/[\s-]/g,'').toUpperCase();
     if(!v){er.textContent=tt('팀 코드를 입력해 주세요.');return}er.textContent=tt('확인 중…');code=v;
     loadWeek(week).then(function(){if(locked){code='';if(document.getElementById('whoerr'))document.getElementById('whoerr').textContent=tt('코드가 맞지 않습니다.');return}
-      try{localStorage.setItem('sw-code',v)}catch(x){}render();var b2=wp.classList.contains('bright');if(!me)askWho(b2);else whoOut()}).catch(function(){code='';if(document.getElementById('whoerr'))document.getElementById('whoerr').textContent=tt('서버에 연결하지 못했습니다.')})})}
+      try{localStorage.setItem('sw-code',v)}catch(x){}urlCode(v);render();var b2=wp.classList.contains('bright');if(!me)askWho(b2);else whoOut()}).catch(function(){code='';if(document.getElementById('whoerr'))document.getElementById('whoerr').textContent=tt('서버에 연결하지 못했습니다.')})})}
 var teamCodes=null,codesBusy=false;
 function cdLabel(c){return c.label==='프리롤'||c.label==='대체'?c.label:c.label+'팀'}
 function cdLead(c){var n='';if(c.team==='F')return '';S.teams.forEach(function(t){if(t.c===c.team)t.rows.forEach(function(r){if(!n&&r.role==='팀장'&&r.name)n=r.name})});return n}
