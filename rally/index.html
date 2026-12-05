@@ -299,7 +299,7 @@ const T = {
   resetConfirm:'모든 배정(조장 포함)을 비울까요?',resetDone:'배정을 모두 비웠습니다',conflict:'다른 사람의 변경을 반영했습니다',authExpired:'로그인이 만료되었습니다. 다시 로그인하세요',forbidden:'권한이 없는 변경이라 저장하지 않았습니다',
   loadErr:'서버에서 불러오지 못했습니다. 마지막으로 저장된 화면을 보여줍니다.',shotDone:'이미지를 저장했습니다',shotHold:'이미지를 길게 눌러 저장하세요',shotHoldSub:'카카오톡 안에서는 바로 내려받을 수 없어요. 이미지를 길게 눌러 "이미지 저장"을 고르거나, 아래 버튼으로 다른 브라우저에서 열어 주세요.',shotExt:'다른 브라우저로 열기',close:'닫기',shotErr:'이미지 저장에 실패했습니다',loggedOut:'로그아웃했습니다',loggedIn:'로그인했습니다',
   draftRestored:'저장되지 않았던 변경을 다시 저장했습니다',navCalc:'이벤트 계산기',navKvk:'KvK 통계',
-  shotOne:'이 랠리 저장',lnotePh:'이 랠리 집결원에게만 보이는 안내 (비우면 숨김)',memoCopy:'복사',memoCopied:'조장 전달사항을 복사했습니다',memoTitle:'조장 전달사항',memoPh:'조장에게 전달할 내용 (줄마다 한 항목)',orderTitle:'KvK 오더진',orderLead:'오더장',orderSub:'서브 오더장',orderAssist:'오더 보조',buffTitle:'펫 버프 순서',buffPh:'순서대로 쉼표로 구분, 같은 순위는 + 로 묶기 (예: TAIJI+YENA, JASON)',rolesTitle:'역할 안내',roleSub:'서브 집결장',roleTower:'타워 집결장',roleReserve:'예비 집결장',roleNames:'이름 (쉼표로 구분)',roleText:'역할',roleAdd:'줄 추가',roleDel:'줄 삭제',roleEmpty:'(관리자 편집에서 입력)',heroReset:'영웅 초기화',heroResetDone:'영웅을 초기값으로 되돌렸습니다',captain:'조장 지정',captainOff:'조장 해제',captainTag:'조장',
+  padBtn:'메모',padTitle:'전투 메모',padTime:'시각',padCopy:'복사',padCopied:'복사됨',padClear:'지우기',padClear2:'한 번 더',padPh:'급한 내용을 바로 적으세요. 자동으로 저장됩니다.',padNote:'이 기기에만 저장 · 다른 사람에게는 보이지 않아요',shotOne:'이 랠리 저장',lnotePh:'이 랠리 집결원에게만 보이는 안내 (비우면 숨김)',memoCopy:'복사',memoCopied:'조장 전달사항을 복사했습니다',memoTitle:'조장 전달사항',memoPh:'조장에게 전달할 내용 (줄마다 한 항목)',orderTitle:'KvK 오더진',orderLead:'오더장',orderSub:'서브 오더장',orderAssist:'오더 보조',buffTitle:'펫 버프 순서',buffPh:'순서대로 쉼표로 구분, 같은 순위는 + 로 묶기 (예: TAIJI+YENA, JASON)',rolesTitle:'역할 안내',roleSub:'서브 집결장',roleTower:'타워 집결장',roleReserve:'예비 집결장',roleNames:'이름 (쉼표로 구분)',roleText:'역할',roleAdd:'줄 추가',roleDel:'줄 삭제',roleEmpty:'(관리자 편집에서 입력)',heroReset:'영웅 초기화',heroResetDone:'영웅을 초기값으로 되돌렸습니다',captain:'조장 지정',captainOff:'조장 해제',captainTag:'조장',
   absent:'불참',partial:'일부',present:'참여',absentReset:'참여검증 초기화',attSave:'참여검증 저장',attSaved:'참여검증을 시트에 저장했습니다',attSavePreview:'미리보기 모드라 시트에 저장하지 않았습니다',undo:'되돌리기 (Ctrl+Z)',redo:'다시 실행 (Ctrl+Y)',nothingUndo:'되돌릴 작업이 없습니다',undone:'되돌렸습니다',redone:'다시 실행했습니다',absentResetConfirm:'모든 불참·일부 표시를 지울까요?',absentResetDone:'불참 표시를 모두 지웠습니다',
   addPerson:'인원 추가',addName:'이름',add:'추가',dup:'이미 있는 이름입니다',manualTag:'수동 추가',delManual:'삭제',delConfirm:'명단에서 삭제할까요?',
   saveRecord:'기록 저장',newMonth:'새 달 시작',recordSaved:'기록을 저장했습니다',recordOverwrite:'이미 저장된 기록이 있습니다. 덮어쓸까요?',newMonthPrompt:'새 달 이름 (예: 2026년12월)',newMonthConfirm:'새 달을 시작하면 현재 배정·조장·불참·수동 추가가 비워집니다. 현재 달 기록을 먼저 저장하셨나요?',newMonthDone:'새 달 탭을 만들었습니다',monthExists:'이미 있는 달입니다',badMonth:'형식: 2026년12월',
@@ -319,7 +319,7 @@ const T = {
   resetConfirm:'Clear all assignments (and captains)?',resetDone:'All assignments cleared',conflict:'Merged changes from someone else',authExpired:'Session expired. Please log in again',forbidden:'Not allowed — change was not saved',
   loadErr:'Could not reach the server. Showing the last saved view.',shotDone:'Image saved',shotHold:'Long-press the image to save it',shotHoldSub:'KakaoTalk cannot download files directly. Long-press the image and choose Save image, or open this page in another browser.',shotExt:'Open in another browser',close:'Close',shotErr:'Could not save the image',loggedOut:'Logged out',loggedIn:'Logged in',
   draftRestored:'Re-saved changes that had not been saved',navCalc:'Event calculator',navKvk:'KvK stats',
-  shotOne:'Save this rally',lnotePh:'Note shown only on this rally (empty = hidden)',memoCopy:'Copy',memoCopied:'Copied the notes for captains',memoTitle:'Notes for captains',memoPh:'Notes for captains (one item per line)',orderTitle:'KvK Order Team',orderLead:'Lead caller',orderSub:'Sub callers',orderAssist:'Call assist',buffTitle:'Pet buff order',buffPh:'Comma separated in order, join same rank with + (e.g. TAIJI+YENA, JASON)',rolesTitle:'Roles',roleSub:'Sub rally leaders',roleTower:'Turret rally leaders',roleReserve:'Reserve rally leaders',roleNames:'Names (comma separated)',roleText:'Role',roleAdd:'Add row',roleDel:'Delete row',roleEmpty:'(fill in via Admin edit)',heroReset:'Reset heroes',heroResetDone:'Heroes reset to defaults',captain:'Set as captain',captainOff:'Remove captain',captainTag:'Captain',
+  padBtn:'Memo',padTitle:'Battle memo',padTime:'Time',padCopy:'Copy',padCopied:'Copied',padClear:'Clear',padClear2:'Again',padPh:'Jot down urgent notes. Saved automatically.',padNote:'Saved on this device only · not visible to others',shotOne:'Save this rally',lnotePh:'Note shown only on this rally (empty = hidden)',memoCopy:'Copy',memoCopied:'Copied the notes for captains',memoTitle:'Notes for captains',memoPh:'Notes for captains (one item per line)',orderTitle:'KvK Order Team',orderLead:'Lead caller',orderSub:'Sub callers',orderAssist:'Call assist',buffTitle:'Pet buff order',buffPh:'Comma separated in order, join same rank with + (e.g. TAIJI+YENA, JASON)',rolesTitle:'Roles',roleSub:'Sub rally leaders',roleTower:'Turret rally leaders',roleReserve:'Reserve rally leaders',roleNames:'Names (comma separated)',roleText:'Role',roleAdd:'Add row',roleDel:'Delete row',roleEmpty:'(fill in via Admin edit)',heroReset:'Reset heroes',heroResetDone:'Heroes reset to defaults',captain:'Set as captain',captainOff:'Remove captain',captainTag:'Captain',
   absent:'Absent',partial:'Partial',present:'Present',absentReset:'Reset attendance',attSave:'Save attendance',attSaved:'Attendance saved to the sheet',attSavePreview:'Preview mode — not saved to the sheet',undo:'Undo (Ctrl+Z)',redo:'Redo (Ctrl+Y)',nothingUndo:'Nothing to undo',undone:'Undone',redone:'Redone',absentResetConfirm:'Clear all absent/partial marks?',absentResetDone:'Absence marks cleared',
   addPerson:'Add player',addName:'Name',add:'Add',dup:'Name already exists',manualTag:'added',delManual:'Delete',delConfirm:'Delete from the pool?',
   saveRecord:'Save record',newMonth:'New month',recordSaved:'Record saved',recordOverwrite:'A record already exists. Overwrite?',newMonthPrompt:'New month (e.g. 2026년12월)',newMonthConfirm:'Starting a new month clears assignments, captains, absences and added players. Did you save this month first?',newMonthDone:'New month tab created',monthExists:'That month already exists',badMonth:'Format: 2026년12월',
@@ -372,6 +372,7 @@ function face(h,size,kind){
   return `<span class="${cls}" title="${esc(hn(h))}" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px;background:#3A414D">${esc(hn(h)[0])}</span>`;
 }
 const ICON = {
+  memo:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>',
   sword:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/></svg>',
   shield:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
   pen:'<svg class="pen" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E0B252" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -621,6 +622,7 @@ function render(){
       ${logged()&&!viewing?`<button class="btn undo" data-act="undo" title="${T_.undo}" aria-label="${T_.undo}" ${hist.u.length?'':'disabled'}>${ICON.undo}</button><button class="btn undo" data-act="redo" title="${T_.redo}" aria-label="${T_.redo}" ${hist.r.length?'':'disabled'}>${ICON.redo}</button>`:''}
       ${admin&&!viewing?`<button class="btn ${ui.edit?'active':''}" data-act="edit">${ICON.editp}${ui.edit?T_.editDone:T_.edit}</button>`:''}
       <button class="btn primary" data-act="shot">${ICON.cam}${T_.shot}</button>
+      <button class="btn" data-act="pad">${ICON.memo}${T_.padBtn}</button>
       ${admin&&!viewing?`<button class="btn" data-act="saverecord">${ICON.save}${T_.saveRecord}</button><button class="btn" data-act="newmonth">${T_.newMonth}</button><button class="btn" data-act="reset">${T_.reset}</button>`:''}
       ${!preview&&logged()?`<span class="admin-chip" title="${esc(session.id)}">${esc(session.id)}${mine?' · '+esc(st.leaders[RIDS.indexOf(mine)].person):''}</span>${admin?`<button class="btn" data-act="accounts">${ICON.user}${T_.accounts}</button>`:''}<button class="btn" data-act="logout">${T_.logout}</button>`:''}
       ${!preview&&!logged()?`<button class="btn" data-act="login">${ICON.lock}${T_.login}</button>`:''}
@@ -770,6 +772,7 @@ document.addEventListener('click',async e=>{
     case 'heroes': ui.heroesOpen=!ui.heroesOpen; LS.set('rally_heroes_open',ui.heroesOpen); render(); break;
     case 'edit': if(isAdmin()){ ui.edit=!ui.edit; render(); } break;
     case 'shot': screenshot(); break;
+    case 'pad': togglePad(); break;
     case 'shotone': { const c=document.querySelectorAll('#capture .grid > .col')[+v]; if(c) screenshot(c, cur().leaders[+v].person); } break;
     case 'reset': if(isAdmin()&&confirm(T_.resetConfirm)){ ui.selected=null; act(op.resetAll()); toast(T_.resetDone); } break;
     case 'login': openLogin(); break;
@@ -948,6 +951,60 @@ document.addEventListener('submit',async e=>{
   finally{ if(btn) btn.disabled=false; }
 });
 
+/* ═════════════ 전투 메모판 ═════════════
+   PC 크롬·엣지: Document Picture-in-Picture 창(브라우저와 따로 움직이고 항상 위에 뜸).
+   그 밖(폰·사파리·카톡 등): 페이지 위에 떠서 끌어 옮기는 판. 내용은 이 기기 localStorage(rally_pad)에만 저장. */
+const PAD_CSS=`
+.pad{position:fixed;z-index:58;display:flex;flex-direction:column;width:min(340px,92vw);height:300px;min-width:220px;min-height:160px;max-width:96vw;max-height:90vh;background:#151A22;color:#E3E7ED;border:1px solid rgba(217,164,65,.55);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6);overflow:hidden;resize:both;font-family:'Noto Sans KR',system-ui,'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+.padh{display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;background:#1E2530;border-bottom:1px solid #2c3442;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.padh b{font-size:13px;color:#f2c866;white-space:nowrap}.padsp{flex:1}
+.padh button{font:inherit;font-size:12px;font-weight:700;color:#E3E7ED;background:#2A3240;border:1px solid #3a4352;border-radius:7px;padding:4px 8px;cursor:pointer;white-space:nowrap}
+.padh button:active{background:#394355}.padh button.warn{background:#7a2e2e;border-color:#b24a4a}
+.padt{flex:1;min-height:0;width:100%;box-sizing:border-box;background:#10141B;color:#F1F3F6;border:0;outline:0;resize:none;padding:10px 12px;font:inherit;font-size:16px;line-height:1.55}
+.padf{flex:none;font-size:11px;color:#7d8696;padding:4px 12px 6px;background:#151A22}`;
+let padWin=null, padEl=null;
+function padBuild(doc){
+  const T_=t(), root=doc.createElement('div'); root.className='pad';
+  root.innerHTML=`<div class="padh"><b>📝 ${T_.padTitle}</b><span class="padsp"></span><button type="button" data-p="time">${T_.padTime}</button><button type="button" data-p="copy">${T_.padCopy}</button><button type="button" data-p="clear">${T_.padClear}</button><button type="button" data-p="close" aria-label="close">✕</button></div><textarea class="padt" spellcheck="false" placeholder="${T_.padPh}"></textarea><div class="padf">${T_.padNote}</div>`;
+  const ta=root.querySelector('textarea'); ta.value=LS.get('rally_pad','');
+  const keep=()=>LS.set('rally_pad',ta.value);
+  ta.addEventListener('input',keep);
+  let clearT=null;
+  root.addEventListener('click',e=>{ const b=e.target.closest('[data-p]'); if(!b) return; const k=b.dataset.p;
+    if(k==='time'){ const d=new Date(), z=n=>String(n).padStart(2,'0'), a=ta.selectionStart, before=ta.value.slice(0,a);
+      ta.setRangeText((before&&!before.endsWith('\n')?'\n':'')+`[${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}] `,a,ta.selectionEnd,'end'); keep(); ta.focus(); }
+    else if(k==='copy'){ const done=()=>{ b.textContent=T_.padCopied; setTimeout(()=>{ b.textContent=T_.padCopy; },1200); };
+      const fb=()=>{ ta.select(); try{ doc.execCommand('copy'); }catch(_){} done(); };
+      const cb=(doc.defaultView||window).navigator.clipboard; if(cb&&cb.writeText) cb.writeText(ta.value).then(done,fb); else fb(); }
+    else if(k==='clear'){ if(b.classList.contains('warn')){ clearTimeout(clearT); ta.value=''; keep(); b.classList.remove('warn'); b.textContent=T_.padClear; ta.focus(); }
+      else { b.classList.add('warn'); b.textContent=T_.padClear2; clearT=setTimeout(()=>{ b.classList.remove('warn'); b.textContent=T_.padClear; },2500); } }
+    else if(k==='close') closePad();
+  });
+  return root;
+}
+function closePad(){ if(padWin){ try{ padWin.close(); }catch(_){} padWin=null; } if(padEl){ padEl.remove(); padEl=null; } }
+async function togglePad(){
+  if(padWin||padEl){ closePad(); return; }
+  if(window.documentPictureInPicture&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    try{
+      const sz=LS.get('rally_pad_size',null)||{w:340,h:420};
+      const w=await documentPictureInPicture.requestWindow({width:sz.w,height:sz.h});
+      const st=w.document.createElement('style'); st.textContent=PAD_CSS+'html,body{margin:0;height:100%;background:#151A22}.pad{position:static;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;resize:none}.padh{cursor:default}.pad [data-p=close]{display:none}';
+      w.document.head.appendChild(st); w.document.title=t().padTitle; w.document.body.appendChild(padBuild(w.document));
+      padWin=w; w.addEventListener('pagehide',()=>{ try{ LS.set('rally_pad_size',{w:w.innerWidth,h:w.innerHeight}); }catch(_){} if(padWin===w) padWin=null; });
+      w.document.querySelector('textarea').focus(); return;
+    }catch(e){ padWin=null; }
+  }
+  if(!document.getElementById('padcss')){ const st=document.createElement('style'); st.id='padcss'; st.textContent=PAD_CSS; document.head.appendChild(st); }
+  const el=padBuild(document); padEl=el; document.body.appendChild(el);
+  const place=(x,y)=>{ const r=el.getBoundingClientRect(); x=Math.max(4,Math.min(x,innerWidth-r.width-4)); y=Math.max(4,Math.min(y,innerHeight-44)); el.style.left=x+'px'; el.style.top=y+'px'; };
+  const pos=LS.get('rally_pad_pos',null); place(pos?pos.x:innerWidth-el.offsetWidth-12, pos?pos.y:Math.max(60,innerHeight-el.offsetHeight-16));
+  const head=el.querySelector('.padh'); let drag=null;
+  head.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; const r=el.getBoundingClientRect(); drag={dx:e.clientX-r.left,dy:e.clientY-r.top}; head.setPointerCapture(e.pointerId); e.preventDefault(); });
+  head.addEventListener('pointermove',e=>{ if(drag) place(e.clientX-drag.dx,e.clientY-drag.dy); });
+  const end=()=>{ if(!drag) return; drag=null; const r=el.getBoundingClientRect(); LS.set('rally_pad_pos',{x:Math.round(r.left),y:Math.round(r.top)}); };
+  head.addEventListener('pointerup',end); head.addEventListener('pointercancel',end);
+}
 /* html2canvas가 Noto Sans KR 글자를 실제보다 아래에 그려 아랫부분이 잘리는 문제 보정:
    복제본에서 글자 조각마다 span으로 감싸 0.25em 위로 올림 (화면에는 영향 없음) */
 function fixCloneText(d){
