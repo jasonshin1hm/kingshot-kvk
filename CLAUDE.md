@@ -70,6 +70,7 @@ window.EVENT_DATA = { id, name, days,
 - 조장 전달사항 카드(2026-12-05): 페이지 맨 아래(풀참자 명단 아래, #capture 밖 — 스크린샷에 안 들어감). `state.memo` = 여러 줄 문자열, 보기 화면에서 줄마다 번호 목록 + "복사" 버튼(번호 붙인 텍스트를 클립보드로). 관리자 편집에서 textarea, 비면 숨김.
 - 랠리별 안내 문구(2026-12-05): `leaders[i].note`(여러 줄) — 그 랠리 집결원 카드 맨 아래 금색 상자로 표시, 관리자 편집에서 textarea, 비면 숨김.
 - 랠리별 스크린샷(2026-12-05): 각 랠리장 카드 오른쪽 위 "이 랠리 저장"(`shotone`) → 그 랠리 열(`#capture .grid > .col`, 랠리장·집결원·안내 문구)만 PNG로 저장(`rally-{랠리장}-날짜.png`). 버튼은 `.noshot`이라 캡처 때 숨김.
+- 스크린샷 글자 잘림 보정(2026-12-05): html2canvas가 Noto Sans KR 글자를 실제보다 아래에 그려 아랫부분이 잘림 → `fixCloneText`(onclone)에서 복제본의 글자 조각마다 span으로 감싸 `top:-0.25em`, `.fbtn span`·`.nm` overflow 해제, 애니메이션·조장 광택 끔. 화면에는 영향 없음. (foreignObjectRendering은 위치·이미지가 깨져서 안 씀)
 - 역할 안내 카드(2026-12-05): 랠리 카드 아래(#capture 안, 스크린샷 포함). `state.roles = {sub:[{name,text}], tower:{names,text}, reserve:{names,text}}` (names는 쉼표 구분 문자열). 관리자 편집 모드에서 입력칸으로 수정(서브 집결장은 줄 추가·삭제), 비어 있으면 보기 화면에서 숨김.
 - 미리보기: `API_URL`을 ''로 두면 전 권한 + localStorage 저장 모드로 동작(배포 전 확인용).
 

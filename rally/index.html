@@ -945,12 +945,20 @@ document.addEventListener('submit',async e=>{
   finally{ if(btn) btn.disabled=false; }
 });
 
+/* html2canvas가 Noto Sans KR 글자를 실제보다 아래에 그려 아랫부분이 잘리는 문제 보정:
+   복제본에서 글자 조각마다 span으로 감싸 0.25em 위로 올림 (화면에는 영향 없음) */
+function fixCloneText(d){
+  const st=d.createElement('style'); st.textContent='*{animation:none!important;transition:none!important}.capb::after{display:none!important}.fbtn span,.nm{overflow:visible!important;text-overflow:clip!important}'; d.head.appendChild(st);
+  const w=d.createTreeWalker(d.body,4), ns=[];
+  while(w.nextNode()){ const n=w.currentNode; if(n.textContent.trim()&&n.parentElement&&!/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT)$/.test(n.parentElement.tagName)) ns.push(n); }
+  ns.forEach(n=>{ const sp=d.createElement('span'); sp.style.position='relative'; sp.style.top='-0.25em'; n.parentNode.insertBefore(sp,n); sp.appendChild(n); });
+}
 /* 스크린샷: 집결장 3열 영역만 */
 async function screenshot(el,tag){
   el=el||document.getElementById('capture'); if(!el||!window.html2canvas){ toast(t().shotErr); return; }
   document.body.classList.add('capturing');
   try{
-    const canvas=await html2canvas(el,{backgroundColor:'#0F131A',scale:2,useCORS:true});
+    const canvas=await html2canvas(el,{backgroundColor:'#0F131A',scale:2,useCORS:true,onclone:fixCloneText});
     const d=new Date(), pad=n=>String(n).padStart(2,'0');
     const fname=`rally-${tag?String(tag).replace(/[^\w가-힣-]/g,'')+'-':''}${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.png`;
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
