@@ -87,7 +87,8 @@ main{max-width:1400px;margin:0 auto;padding:20px 20px 64px;display:flex;flex-dir
 .roles{margin-top:18px}
 .buff{margin-bottom:18px;flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px}
 .order{margin-bottom:18px}
-.memo{margin-bottom:18px;border-color:rgba(217,164,65,.45)}
+.memo{margin-top:18px;border-color:rgba(217,164,65,.45)}
+.mcopy{height:28px;font-size:12px}
 .mlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.5;color:#E3E7ED}
 .mlist li::marker{color:#f2c866;font-weight:800}
 .memoin{width:100%;box-sizing:border-box;background:#141922;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical}
@@ -292,7 +293,7 @@ const T = {
   resetConfirm:'모든 배정(조장 포함)을 비울까요?',resetDone:'배정을 모두 비웠습니다',conflict:'다른 사람의 변경을 반영했습니다',authExpired:'로그인이 만료되었습니다. 다시 로그인하세요',forbidden:'권한이 없는 변경이라 저장하지 않았습니다',
   loadErr:'서버에서 불러오지 못했습니다. 마지막으로 저장된 화면을 보여줍니다.',shotDone:'이미지를 저장했습니다',shotErr:'이미지 저장에 실패했습니다',loggedOut:'로그아웃했습니다',loggedIn:'로그인했습니다',
   draftRestored:'저장되지 않았던 변경을 다시 저장했습니다',navCalc:'이벤트 계산기',navKvk:'KvK 통계',
-  memoTitle:'조장 전달사항',memoPh:'조장에게 전달할 내용 (줄마다 한 항목)',orderTitle:'오더장',orderLead:'오더장',orderSub:'서브 오더장',orderAssist:'오더 보조',buffTitle:'펫 버프 순서',buffPh:'이름을 순서대로, 쉼표로 구분',rolesTitle:'역할 안내',roleSub:'서브 집결장',roleTower:'타워 집결장',roleReserve:'예비 집결장',roleNames:'이름 (쉼표로 구분)',roleText:'역할',roleAdd:'줄 추가',roleDel:'줄 삭제',roleEmpty:'(관리자 편집에서 입력)',heroReset:'영웅 초기화',heroResetDone:'영웅을 초기값으로 되돌렸습니다',captain:'조장 지정',captainOff:'조장 해제',captainTag:'조장',
+  memoCopy:'복사',memoCopied:'조장 전달사항을 복사했습니다',memoTitle:'조장 전달사항',memoPh:'조장에게 전달할 내용 (줄마다 한 항목)',orderTitle:'오더장',orderLead:'오더장',orderSub:'서브 오더장',orderAssist:'오더 보조',buffTitle:'펫 버프 순서',buffPh:'이름을 순서대로, 쉼표로 구분',rolesTitle:'역할 안내',roleSub:'서브 집결장',roleTower:'타워 집결장',roleReserve:'예비 집결장',roleNames:'이름 (쉼표로 구분)',roleText:'역할',roleAdd:'줄 추가',roleDel:'줄 삭제',roleEmpty:'(관리자 편집에서 입력)',heroReset:'영웅 초기화',heroResetDone:'영웅을 초기값으로 되돌렸습니다',captain:'조장 지정',captainOff:'조장 해제',captainTag:'조장',
   absent:'불참',partial:'일부',present:'참여',absentReset:'참여검증 초기화',attSave:'참여검증 저장',attSaved:'참여검증을 시트에 저장했습니다',attSavePreview:'미리보기 모드라 시트에 저장하지 않았습니다',undo:'되돌리기 (Ctrl+Z)',redo:'다시 실행 (Ctrl+Y)',nothingUndo:'되돌릴 작업이 없습니다',undone:'되돌렸습니다',redone:'다시 실행했습니다',absentResetConfirm:'모든 불참·일부 표시를 지울까요?',absentResetDone:'불참 표시를 모두 지웠습니다',
   addPerson:'인원 추가',addName:'이름',add:'추가',dup:'이미 있는 이름입니다',manualTag:'수동 추가',delManual:'삭제',delConfirm:'명단에서 삭제할까요?',
   saveRecord:'기록 저장',newMonth:'새 달 시작',recordSaved:'기록을 저장했습니다',recordOverwrite:'이미 저장된 기록이 있습니다. 덮어쓸까요?',newMonthPrompt:'새 달 이름 (예: 2026년12월)',newMonthConfirm:'새 달을 시작하면 현재 배정·조장·불참·수동 추가가 비워집니다. 현재 달 기록을 먼저 저장하셨나요?',newMonthDone:'새 달 탭을 만들었습니다',monthExists:'이미 있는 달입니다',badMonth:'형식: 2026년12월',
@@ -312,7 +313,7 @@ const T = {
   resetConfirm:'Clear all assignments (and captains)?',resetDone:'All assignments cleared',conflict:'Merged changes from someone else',authExpired:'Session expired. Please log in again',forbidden:'Not allowed — change was not saved',
   loadErr:'Could not reach the server. Showing the last saved view.',shotDone:'Image saved',shotErr:'Could not save the image',loggedOut:'Logged out',loggedIn:'Logged in',
   draftRestored:'Re-saved changes that had not been saved',navCalc:'Event calculator',navKvk:'KvK stats',
-  memoTitle:'Notes for captains',memoPh:'Notes for captains (one item per line)',orderTitle:'Shot callers',orderLead:'Lead caller',orderSub:'Sub callers',orderAssist:'Call assist',buffTitle:'Pet buff order',buffPh:'Names in order, comma separated',rolesTitle:'Roles',roleSub:'Sub rally leaders',roleTower:'Turret rally leaders',roleReserve:'Reserve rally leaders',roleNames:'Names (comma separated)',roleText:'Role',roleAdd:'Add row',roleDel:'Delete row',roleEmpty:'(fill in via Admin edit)',heroReset:'Reset heroes',heroResetDone:'Heroes reset to defaults',captain:'Set as captain',captainOff:'Remove captain',captainTag:'Captain',
+  memoCopy:'Copy',memoCopied:'Copied the notes for captains',memoTitle:'Notes for captains',memoPh:'Notes for captains (one item per line)',orderTitle:'Shot callers',orderLead:'Lead caller',orderSub:'Sub callers',orderAssist:'Call assist',buffTitle:'Pet buff order',buffPh:'Names in order, comma separated',rolesTitle:'Roles',roleSub:'Sub rally leaders',roleTower:'Turret rally leaders',roleReserve:'Reserve rally leaders',roleNames:'Names (comma separated)',roleText:'Role',roleAdd:'Add row',roleDel:'Delete row',roleEmpty:'(fill in via Admin edit)',heroReset:'Reset heroes',heroResetDone:'Heroes reset to defaults',captain:'Set as captain',captainOff:'Remove captain',captainTag:'Captain',
   absent:'Absent',partial:'Partial',present:'Present',absentReset:'Reset attendance',attSave:'Save attendance',attSaved:'Attendance saved to the sheet',attSavePreview:'Preview mode — not saved to the sheet',undo:'Undo (Ctrl+Z)',redo:'Redo (Ctrl+Y)',nothingUndo:'Nothing to undo',undone:'Undone',redone:'Redone',absentResetConfirm:'Clear all absent/partial marks?',absentResetDone:'Absence marks cleared',
   addPerson:'Add player',addName:'Name',add:'Add',dup:'Name already exists',manualTag:'added',delManual:'Delete',delConfirm:'Delete from the pool?',
   saveRecord:'Save record',newMonth:'New month',recordSaved:'Record saved',recordOverwrite:'A record already exists. Overwrite?',newMonthPrompt:'New month (e.g. 2026년12월)',newMonthConfirm:'Starting a new month clears assignments, captains, absences and added players. Did you save this month first?',newMonthDone:'New month tab created',monthExists:'That month already exists',badMonth:'Format: 2026년12월',
@@ -425,7 +426,7 @@ function memoHtml(st,T_,editable){
   if(!lines.length&&!editable) return '';
   const body=editable?`<textarea class="memoin" data-memo rows="5" placeholder="${T_.memoPh}">${esc(st.memo||'')}</textarea>`
     :`<ol class="mlist">${lines.map(l=>`<li>${esc(l.replace(/^[-•·\d.)\s]+/,''))}</li>`).join('')}</ol>`;
-  return `<div class="card memo"><div class="jhead"><b>📌 ${T_.memoTitle}</b></div>${body}</div>`;
+  return `<div class="card memo"><div class="jhead"><b>📌 ${T_.memoTitle}</b><span class="spacer"></span>${lines.length&&!editable?`<button class="btn mcopy" data-act="memocopy">${T_.memoCopy}</button>`:''}</div>${body}</div>`;
 }
 function orderHtml(st,T_,editable){
   const O=st.order||{lead:'',sub:'',assist:''};
@@ -689,8 +690,9 @@ function render(){
   const poolTools = !viewing&&logged() ? `<div class="addrow">${admin?`<button class="btn" data-act="addperson">${ICON.plus}${T_.addPerson}</button>`:''}<button class="btn" data-act="absentreset">${T_.absentReset}</button><button class="btn" data-act="attsave">${ICON.save}${T_.attSave}</button></div>` : '';
 
   $app.innerHTML = hdr + `<main class="${(admin&&!viewing)?'admin':''}">${banners}
-    <section id="capture" class="cap">${buffHtml(st,T_,admin&&ui.edit&&!viewing)}${orderHtml(st,T_,admin&&ui.edit&&!viewing)}${memoHtml(st,T_,admin&&ui.edit&&!viewing)}<div class="grid">${cols}</div>${rolesHtml(st,T_,admin&&ui.edit&&!viewing)}</section>
+    <section id="capture" class="cap">${buffHtml(st,T_,admin&&ui.edit&&!viewing)}${orderHtml(st,T_,admin&&ui.edit&&!viewing)}<div class="grid">${cols}</div>${rolesHtml(st,T_,admin&&ui.edit&&!viewing)}</section>
     <section class="pool dropzone" data-zone="pool"><div class="phead"><h2>${T_.pool}</h2><span class="s">${T_.total} ${people.length}${T_.people} · ${T_.assigned} ${assignedCount}${T_.people}</span><span class="h">${(!viewing&&logged())?T_.poolHintEdit:T_.poolHintView}</span></div>${poolTools}${groups}</section>
+    ${memoHtml(st,T_,admin&&ui.edit&&!viewing)}
   </main><div id="overlay"></div>`;
   renderOverlay();
   const inp=$app.querySelector('.rin[data-ratio]'); if(inp){ inp.focus(); inp.select(); }
@@ -771,6 +773,10 @@ document.addEventListener('click',async e=>{
     case 'add': if(ui.selected) doAdd(ui.selected,v); break;
     case 'remove': { const w=whereIs(v); if(w&&canRally(w.rid)) act(op.remove(v)); break; }
     case 'ratio': if(isAdmin()&&!ui.view){ ui.editing=v; render(); } break;
+    case 'memocopy': { const txt=String(cur().memo||'').split('\n').map(x=>x.trim()).filter(Boolean).map((l,i)=>(i+1)+'. '+l.replace(/^[-•·\d.)\s]+/,'')).join('\n');
+      const done=()=>toast(t().memoCopied);
+      const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(_){} ta.remove(); done(); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,fb); else fb(); } break;
     case 'roleadd': if(isAdmin()&&!ui.view) act(st=>{ st.roles=normRoles(st.roles); st.roles.sub.push({name:'',text:''}); }); break;
     case 'roledel': if(isAdmin()&&!ui.view) act(st=>{ st.roles=normRoles(st.roles); st.roles.sub.splice(+v,1); }); break;
     case 'pickslot': { const [rid,i,key]=v.split(':'); if(canRally(rid)) openMenu('hero',e.clientX,e.clientY,{target:'slot',a:rid,b:+i,key},250,280); break; }
