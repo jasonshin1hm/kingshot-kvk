@@ -74,6 +74,7 @@ window.EVENT_DATA = { id, name, days,
 - 카카오톡 등 앱 내장 브라우저 저장(2026-12-05): 내장 브라우저(UA `KAKAOTALK`·`; wv)`·FB_IAB·Instagram·Line)는 파일 내려받기가 막혀 "지원하지 않는 파일 형식" 오류 → 스크린샷을 내려받지 않고 창(`ui.modal='shotimg'`)에 이미지로 띄워 길게 눌러 저장하게 함. 카톡이면 `kakaotalk://web/openExternal?url=` "다른 브라우저로 열기" 버튼도 표시.
 - 전투 메모판(2026-12-05): 상단 "메모" 버튼(`pad`, 로그인 불필요). PC 크롬·엣지는 Document Picture-in-Picture 창(브라우저와 따로 움직이고 항상 위, 크기 `rally_pad_size` 기억), 그 밖(폰·사파리·카톡)은 body에 붙는 떠 있는 판(`.pad`, 머리줄 끌어 이동 → `rally_pad_pos`). 내용은 그 기기 localStorage `rally_pad`에만 자동 저장(서버·다른 사람과 공유 안 함). 버튼: 시각(새 줄에 [HH:MM:SS] 삽입)·복사·지우기(두 번 눌러야 지워짐).
 - 역할 안내 카드(2026-12-05): 랠리 카드 아래(#capture 안, 스크린샷 포함). `state.roles = {sub:[{name,text}], tower:{names,text}, reserve:{names,text}}` (names는 쉼표 구분 문자열). 관리자 편집 모드에서 입력칸으로 수정(서브 집결장은 줄 추가·삭제), 비어 있으면 보기 화면에서 숨김.
+- 조장 전달사항 바로 편집(2026-12-06): 페이지 맨 아래 "📌 조장 전달사항" 카드(`st.memo`, 서버 저장·모두에게 보임)는 관리자에게 항상 보이고(비어 있어도), 카드의 "편집" → 입력 → "완료"로 관리자 편집 모드에 들어가지 않고 고침(`ui.memoEdit`, 완료는 pointerdown에서 저장). 상단 "메모" 버튼(전투 메모판, `rally_pad`)은 이와 별개로 그 기기 localStorage에만 저장.
 - 미리보기: `API_URL`을 ''로 두면 전 권한 + localStorage 저장 모드로 동작(배포 전 확인용).
 
 ## 앱 ④ 성검쟁탈 편성표 — `swordland737/index.html` + 그림·글꼴 파일 (v1, 2026-11-25)
