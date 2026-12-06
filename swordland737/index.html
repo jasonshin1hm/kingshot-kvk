@@ -1040,44 +1040,67 @@ root.addEventListener('input',function(e){var el=e.target.closest&&e.target.clos
    수치: 원정 스킬 5레벨. 같은 종류(o)는 더하고, 다른 종류는 곱함. p = 발동 확률(%), x = 조건부라 합산에서 뺌
    종류: 101 파괴력 · 102 공격력(주는 피해) · 211 적 받는 피해 · 111 받는 피해 감소 · 112 방어력 · 113 생명력 · 203 적 피해 약화 · x… 확률 추가 피해(각각 따로 곱함) */
 var HR={
- thrud:{cl:'cav',n:['스루드','Thrud'],sk:[
+ thrud:{g:5,cl:'cav',n:['스루드','Thrud'],sk:[
   {t:[['주는 피해 +15%','받는 피해 −15%'],['Damage dealt +15%','Damage taken −15%']],e:[{o:102,v:15},{o:111,v:15}]},
   {t:[['기병 공격 20% 확률: 추가 피해 +100%'],['Cavalry hits: 20% chance of +100% damage']],x:1},
   {t:[['기병 4회 공격마다 2턴: 주는 피해 +25%, 받는 피해 −25%'],['Every 4 cavalry hits, 2 turns: dmg +25%, dmg taken −25%']],x:1}]},
- chenko:{cl:'cav',n:['첸코','Chenko'],sk:[
+ chenko:{g:0,cl:'cav',n:['첸코','Chenko'],sk:[
   {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]},
   {t:[['받는 피해 −20%'],['Damage taken −20%']],e:[{o:111,v:20}]}]},
- amane:{cl:'arc',n:['아마네','Amane'],sk:[
+ amane:{g:0,cl:'arc',n:['아마네','Amane'],sk:[
   {t:[['공격력 +25%'],['Attack +25%']],e:[{o:102,v:25}]}]},
- weewoo:{cl:'arc',n:['웨이론','Wee & Woo'],sk:[
+ weewoo:{g:7,cl:'arc',n:['웨이론','Wee & Woo'],sk:[
   {t:[['공격력 +15%','파괴력 +10%'],['Attack +15%','Lethality +10%']],e:[{o:102,v:15},{o:101,v:10}]},
   {t:[['궁병 상대 +30%, 보병 상대 +25%'],['+30% vs archers, +25% vs infantry']],x:1},
   {t:[['50% 확률: 추가 피해 +50%'],['50% chance: +50% damage']],e:[{o:'x-weewoo',v:50,p:50}]}]},
- hilde:{cl:'cav',n:['힐데','Hilde'],sk:[
+ hilde:{g:2,cl:'cav',n:['힐데','Hilde'],sk:[
   {t:[['공격력 +15%','방어력 +10%'],['Attack +15%','Defense +10%']],e:[{o:102,v:15},{o:112,v:10}]},
   {t:[['25% 확률: 피해 2배'],['25% chance: double damage']],e:[{o:'x-hilde',v:100,p:25}]},
   {t:[['40% 확률: 받는 피해 −50%'],['40% chance: damage taken −50%']],e:[{o:111,v:50,p:40}]}]},
- petra:{cl:'cav',n:['페라','Petra'],sk:[
+ petra:{g:3,cl:'cav',n:['페라','Petra'],sk:[
   {t:[['50% 확률로','적 받는 피해 +50%'],['50% chance:','enemy dmg taken +50%']],e:[{o:211,v:50,p:50}]},
   {t:[['50% 확률: 공격력 +50%'],['50% chance: attack +50%']],e:[{o:102,v:50,p:50}]},
   {t:[['40% 확률: 받는 피해 −50%'],['40% chance: damage taken −50%']],e:[{o:111,v:50,p:40}]}]},
- sophia:{cl:'cav',n:['소피아','Sophia'],sk:[
+ sophia:{g:6,cl:'cav',n:['소피아','Sophia'],sk:[
   {t:[['40% 확률로','받는 피해 −50%'],['40% chance:','damage taken −50%']],e:[{o:111,v:50,p:40}]},
   {t:[['공포 부여: 기병 피해 +200%'],['Terror: cavalry damage +200%']],x:1},
   {t:[['공포 대상에게 주는 피해 +75%'],['Damage to Terrified targets +75%']],x:1}]},
- charles:{cl:'inf',n:['찰스','Charles'],sk:[
+ charles:{g:7,cl:'inf',n:['찰스','Charles'],sk:[
   {t:[['적 파괴력 −20%'],['Enemy lethality −20%']],e:[{o:203,v:20}]},
   {t:[['받는 피해 −20%'],['Damage taken −20%']],e:[{o:111,v:20}]},
   {t:[['생명력 +25%'],['Health +25%']],e:[{o:113,v:25}]}]},
- triton:{cl:'inf',n:['트리톤','Triton'],sk:[
+ triton:{g:6,cl:'inf',n:['트리톤','Triton'],sk:[
   {t:[['방어력 +25%'],['Defense +25%']],e:[{o:112,v:25}]},
   {t:[['스킬 피해 +30%'],['Skill damage +30%']],x:1},
   {t:[['생명력 +20% (기병·궁병은 +30%)'],['Health +20% (cav/archers +30%)']],e:[{o:113,v:20}]}]},
- saul:{cl:'arc',n:['살로','Saul'],sk:[
+ saul:{g:1,cl:'arc',n:['살로','Saul'],sk:[
   {t:[['방어력 +10%','생명력 +15%'],['Defense +10%','Health +15%']],e:[{o:112,v:10},{o:113,v:15}]},
-  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]}]}
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]}]},
+ ava:{g:7,cl:'cav',ni:1,n:['아이바','Ava'],sk:[
+  {t:[['적 방어력 −25%'],['Enemy defense −25%']],e:[{o:212,v:25}]},
+  {t:[['4턴마다 2턴간: 적 받는 피해 +50%'],['Every 4 turns, for 2 turns: enemy dmg taken +50%']],e:[{o:211,v:50,p:50}]},
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]}]},
+ yang:{g:6,cl:'arc',n:['양','Yang'],sk:[
+  {t:[['4턴마다','추가 타격 (피해 100%)'],['Every 4 turns:','extra strike (100% dmg)']],e:[{o:'x-yang',v:100,p:25}]},
+  {t:[['궁병 공격 40% 확률: 추가 피해 +100%'],['Archer hits: 40% chance of +100% damage']],x:1},
+  {t:[['40% 확률: 주는 피해 +50%'],['40% chance: damage dealt +50%']],e:[{o:102,v:50,p:40}]}]},
+ margot:{g:4,cl:'cav',n:['마고','Margot'],sk:[
+  {t:[['공격력 +25%'],['Attack +25%']],e:[{o:102,v:25}]},
+  {t:[['일반 공격 20% 확률로 회피'],['20% chance to dodge normal attacks']],x:1},
+  {t:[['기병 공격 25% 확률: 추가 공격 (피해 200%)'],['Cavalry hits: 25% chance of an extra attack (200% dmg)']],x:1}]},
+ jabel:{g:1,cl:'cav',n:['제이벨','Jabel'],sk:[
+  {t:[['40% 확률로','받는 피해 −50%'],['40% chance:','damage taken −50%']],e:[{o:111,v:50,p:40}]},
+  {t:[['50% 확률: 주는 피해 +50%'],['50% chance: damage dealt +50%']],e:[{o:102,v:50,p:50}]},
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]}]},
+ amadeus:{g:1,cl:'inf',n:['아마데우스','Amadeus'],sk:[
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]},
+  {t:[['공격력 +25%'],['Attack +25%']],e:[{o:102,v:25}]},
+  {t:[['40% 확률: 주는 피해 +50%'],['40% chance: damage dealt +50%']],e:[{o:102,v:50,p:40}]}]}
 };
-var HR_ORDER=['thrud','chenko','amane','weewoo','hilde','petra','saul','triton','sophia','charles'];
+/* 고르는 목록은 세대순(높은 세대가 위), 에픽(g:0)은 맨 아래 */
+var HR_ORDER=Object.keys(HR).sort(function(a,b){return HR[b].g-HR[a].g});
+function hrOpts(kind,hi,id){var out='',g=null;HR_ORDER.forEach(function(k){var H=HR[k];if(kind==='lead'&&H.cl!==HR_SLOT[hi])return;
+    if(H.g!==g){out+=(g===null?'':'</optgroup>')+'<optgroup label="'+(H.g?H.g+'세대':'에픽')+'">';g=H.g}out+='<option value="'+k+'"'+(k===id?' selected':'')+'>'+H.n[0]+'</option>'});return out+(g===null?'':'</optgroup>')}
 var HR_OFF={101:1,102:1,103:1,211:1,212:1};
 var HR_OPN={101:['파괴','Leth.'],102:['공격','Atk'],211:['적 받는 피해','Enemy dmg taken'],212:['적 방어 감소','Enemy def down'],111:['피해감소','Dmg red.'],112:['방어','Def'],113:['생명','HP'],201:['적 피해 약화','Enemy dmg down'],202:['적 공격 감소','Enemy atk down'],203:['적 파괴 감소','Enemy leth. down'],x:['추가 피해','Extra dmg']};
 /* 집결장은 병종마다 영웅 한 명: 칸 순서 = 보병·기병·궁병 */
@@ -1108,9 +1131,9 @@ function hrCalc(kind,ids){var fix={},ch=[],seen={};
 function hrPct(x){var v=Math.round((x-1)*100);return (v>0?'+':v<0?'−':'±')+Math.abs(v)+'%'}
 function hrTile(kind,list,ri,hi,id){var en=lang==='en'&&!editing?1:0,H=HR[id],lines='';
   if(H){if(kind==='team')lines=H.sk[0].t[en].map(function(x){return '<i>'+esc(x)+'</i>'}).join('');
-    else lines=H.sk.map(function(s){return '<i class="'+(s.x?'cx':'')+'">'+esc(s.t[en].join(/확률로$|chance:$/.test(s.t[en][0])?' ':' · '))+'</i>'}).join('')}
-  var pic=H?'<img alt="" src="heroes/'+id+'.png">':'<span class="hr-ph">?</span>';
-  var nm=editing?'<select data-hrh="'+list+'|'+ri+'|'+hi+'" aria-label="영웅 선택"><option value="">(비움)</option>'+HR_ORDER.filter(function(k){return kind!=='lead'||HR[k].cl===HR_SLOT[hi]}).map(function(k){return '<option value="'+k+'"'+(k===id?' selected':'')+'>'+HR[k].n[0]+'</option>'}).join('')+'</select>'
+    else lines=H.sk.map(function(s){return '<i class="'+(s.x?'cx':'')+'">'+esc(s.t[en].join(/확률로$|마다$|:$/.test(s.t[en][0])?' ':' · '))+'</i>'}).join('')}
+  var pic=H?(H.ni?'<span class="hr-ph">'+esc(H.n[en].charAt(0))+'</span>':'<img alt="" src="heroes/'+id+'.png">'):'<span class="hr-ph">?</span>';
+  var nm=editing?'<select data-hrh="'+list+'|'+ri+'|'+hi+'" aria-label="영웅 선택"><option value="">(비움)</option>'+hrOpts(kind,hi,id)+'</select>'
     :'<b>'+(H?esc(H.n[en]):'—')+'</b>';
   return '<div class="hr-h">'+(kind==='lead'?'<span class="hr-cl">'+HR_CLN[HR_SLOT[hi]][en]+'</span>':'')+pic+nm+lines+'</div>'}
 function hrRow(kind,r,i){var en=lang==='en'&&!editing?1:0,c=hrCalc(kind,r.h),off=r.on===false;
