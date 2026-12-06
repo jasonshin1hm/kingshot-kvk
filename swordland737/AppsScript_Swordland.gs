@@ -495,6 +495,11 @@ function filterState_(st, T) {
     st.summary = ks.map(function (i) { return st.summary[i]; }); en.summary = ks.map(function (i) { return es[i] || ['', '']; });
   }
   st.abbey = []; st.support = []; st.subs = [];
+  // 추천 영웅 카드: 프리롤 = 집결장용만, 대체 = 팀원용만, 숨김(on:false) 세트는 관리자에게만
+  if (st.heroRec && typeof st.heroRec === 'object') {
+    var hrVis = function (a) { return (Array.isArray(a) ? a : []).filter(function (r) { return r && r.on !== false; }); };
+    st.heroRec = { team: isF ? [] : hrVis(st.heroRec.team), lead: T === 'S' ? [] : hrVis(st.heroRec.lead) };
+  }
   if (st.imgs) {
     var use = {};
     (st.rules || []).forEach(function (r) { imgIds_(r[1]).forEach(function (id) { use[id] = 1; }); });

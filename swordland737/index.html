@@ -515,6 +515,41 @@ body.locked #root{visibility:hidden}
 .mfx .ft span{display:inline-block;font-weight:900;font-size:10.5px;background:rgba(0,0,0,.28);border-radius:99px;padding:1px 7px;margin-right:6px;color:#fff;text-shadow:none}
 .msgbar.cF .mfx .it{color:rgba(42,29,5,.88)}.msgbar.cF .mfx .it.k,.msgbar.cF .mfx .it b{color:#2A1D05}.msgbar.cF .mfx .it i,.msgbar.cF .mfx .ft span{background:rgba(42,29,5,.8);color:#FBE7A8}.msgbar.cF .mfx .it b{background:linear-gradient(transparent 56%,rgba(255,255,255,.78) 56%,rgba(255,255,255,.78) 94%,transparent 94%)}.msgbar.cF .mfx .ft{border-top-color:rgba(42,29,5,.35);color:rgba(42,29,5,.88)}
 .msgbar.cN .mfx .it i,.msgbar.cN .mfx .ft span{background:rgba(255,255,255,.14)}
+.hrc{flex:0 0 auto;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;word-break:keep-all}
+.hrc>h3{margin:0;padding:8px 12px;font-family:var(--body);font-size:15px;font-weight:800;background:var(--panel2);border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hrc>h3 em{font-style:normal;font-size:11px;font-weight:600;color:var(--mute);margin-left:auto}
+.hr-who{padding:6px 12px 0;font-size:11.5px;color:#C8A24A;font-weight:700}
+.hr-r{padding:10px 12px 12px;border-top:1px solid rgba(255,255,255,.07)}
+.hrc>h3+.hr-r,.hr-who+.hr-r{border-top:0}
+.hr-r.off{opacity:.5}.editing .hr-r.off{opacity:.75}
+.hr-l{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.hr-tag{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px}
+.c-bal .hr-tag{background:rgba(242,193,78,.16);color:#f2c14e;border:1px solid rgba(242,193,78,.5)}
+.c-atk .hr-tag{background:rgba(229,72,77,.18);color:#ff8a8e;border:1px solid rgba(229,72,77,.5)}
+.c-max .hr-tag{background:#e5484d;color:#fff;border:1px solid #ff8a8e}
+.c-def .hr-tag{background:rgba(59,130,246,.18);color:#8fbaff;border:1px solid rgba(59,130,246,.5)}
+.hr-dice{font-size:10.5px;color:#c9b6ff;border:1px dashed #6b5bb5;border-radius:999px;padding:1px 7px}
+.hr-hid{font-size:10.5px;color:var(--mute)}
+.hr-tools{margin-left:auto;display:flex;gap:4px}
+.hr-b{font:inherit;font-size:11px;font-weight:700;line-height:1;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--mute)}
+.hr-b.on{background:rgba(63,185,80,.18);border-color:rgba(63,185,80,.6);color:#8fe0a0}.hr-b.x{color:#ff8f8f}
+.hr-hs{display:flex}
+.hr-h{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 3px}
+.hr-h img,.hr-ph{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid #3a4a80;background:#0d1530}
+.hr-ph{display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#6f7db3;border-style:dashed}
+.hr-h b{font-size:13px;font-weight:800;margin-top:5px;line-height:1.25}
+.hr-h select{margin-top:5px;max-width:100%;font:inherit;font-size:12px;font-weight:700;color:var(--ink);background:#0d1530;border:1px solid var(--line);border-radius:6px;padding:2px}
+.hr-h i{font-style:normal;font-size:10.5px;color:#aab4d8;line-height:1.35}
+.k-lead .hr-h i{margin-top:1px}.k-lead .hr-h i.cx{color:#66729f}
+.hr-sum{margin-top:10px;display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:6px}
+.hr-sum>div{background:#0d1530;border:1px solid #223060;border-radius:9px;padding:5px 8px 6px;display:flex;flex-direction:column;min-width:0}
+.hr-sum small{font-size:10.5px;color:var(--mute);white-space:nowrap}.hr-sum small u{text-decoration:none;margin-left:4px;font-size:10px;color:#c9b6ff}
+.hr-sum b{font-size:17px;font-weight:800;line-height:1.25}.hr-sum .up{color:#ff8a8e}.hr-sum .dn{color:#7fd3a0}
+.hr-sum .pr{border-color:rgba(242,193,78,.45)}.hr-sum .pr b{color:#f2c14e}
+.hr-sum em{font-style:normal;font-size:10px;color:#c9b6ff;white-space:nowrap}
+.hr-sum p{grid-column:1/4;margin:0;font-size:10.5px;color:#7f8bb8;text-align:center}
+.hr-add{display:block;margin:4px 12px 10px;width:calc(100% - 24px);font:inherit;font-size:12px;font-weight:700;padding:7px;border-radius:8px;border:1px dashed var(--line);background:transparent;color:var(--mute)}
+.hr-note{padding:7px 12px 9px;border-top:1px solid rgba(255,255,255,.07);font-size:10.5px;color:#7f8bb8;line-height:1.5}
 #bar.xb{position:sticky;top:0;z-index:20;display:flex;flex-wrap:nowrap;align-items:center;gap:10px;height:48px;padding:0 12px 0 14px;background:linear-gradient(180deg,#141922,#0F131A);border-bottom:1px solid rgba(242,200,102,.28);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #bar.xb .br{display:flex;align-items:center;gap:8px;color:#F2C866;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}
 #bar.xb .br b{font-family:'Cinzel',serif;font-weight:900;font-size:15px;letter-spacing:.14em;background:linear-gradient(180deg,#fff3c8,#f1b84c 60%,#b8862c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
@@ -953,7 +988,7 @@ function render(){
     '</div>'+add('map','label','지도 라벨 추가').replace('class="add"','class="add mapadd"')+'</div></div>'+routePanel()+
     (viewCard('steps')?'<div class="steps">'+S.steps.map(function(s,i){return '<div class="step"><i>'+(i+1)+'</i>'+E('steps.'+i)+del('steps',i)+'</div>'}).join('')+'</div>'+add('steps','name','단계 추가'):'')+'</div>'+zone('mid')+'</section>'+
   '<section class="col">'+(viewCard('rules')?head(2):'')+
-    zone('right')+notesHtml()+
+    zone('right')+hrHtml()+notesHtml()+
     '</section></div>';
   root.querySelectorAll('.ed').forEach(function(el){
     if(!editing){el.removeAttribute('contenteditable');return}
@@ -999,6 +1034,115 @@ function prune(){S.missions=S.missions.filter(function(m){return person(m.pid)})
 function addMission(pid,x,y){var nm={id:uid(),pid:pid,round:1,text:'',x:Math.round(x*2)/2,y:Math.round(y*2)/2};nm.text=placeOf(nm);S.missions.push(nm);if(sel&&!sel.has(pid))sel.add(pid);dirty();render()}
 
 root.addEventListener('input',function(e){var el=e.target.closest&&e.target.closest('[data-p]');if(!el||!editing)return;set(el.dataset.p,el.innerText.replace(/\n+$/,''));dirty()});
+/* ---- 추천 영웅 카드 (2026-12-06) ----
+   S.heroRec = {team:[세트], lead:[세트]} · 세트 = {id,label,c(bal|atk|max|def),on,h:[영웅 id…]} (팀원용 4명 / 집결장용 3명)
+   수치: 원정 스킬 5레벨. 같은 종류(o)는 더하고, 다른 종류는 곱함. p = 발동 확률(%), x = 조건부라 합산에서 뺌
+   종류: 101 파괴력 · 102 공격력(주는 피해) · 211 적 받는 피해 · 111 받는 피해 감소 · 112 방어력 · 113 생명력 · 203 적 피해 약화 · x… 확률 추가 피해(각각 따로 곱함) */
+var HR={
+ thrud:{n:['스루드','Thrud'],sk:[
+  {t:[['주는 피해 +15%','받는 피해 −15%'],['Damage dealt +15%','Damage taken −15%']],e:[{o:102,v:15},{o:111,v:15}]},
+  {t:[['기병 공격 20% 확률: 추가 피해 +100%'],['Cavalry hits: 20% chance of +100% damage']],x:1},
+  {t:[['기병 4회 공격마다 2턴: 주는 피해 +25%, 받는 피해 −25%'],['Every 4 cavalry hits, 2 turns: dmg +25%, dmg taken −25%']],x:1}]},
+ chenko:{n:['첸코','Chenko'],sk:[
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]},
+  {t:[['받는 피해 −20%'],['Damage taken −20%']],e:[{o:111,v:20}]}]},
+ amane:{n:['아마네','Amane'],sk:[
+  {t:[['공격력 +25%'],['Attack +25%']],e:[{o:102,v:25}]}]},
+ weewoo:{n:['웨이론','Wee & Woo'],sk:[
+  {t:[['공격력 +15%','파괴력 +10%'],['Attack +15%','Lethality +10%']],e:[{o:102,v:15},{o:101,v:10}]},
+  {t:[['궁병 상대 +30%, 보병 상대 +25%'],['+30% vs archers, +25% vs infantry']],x:1},
+  {t:[['50% 확률: 추가 피해 +50%'],['50% chance: +50% damage']],e:[{o:'x-weewoo',v:50,p:50}]}]},
+ hilde:{n:['힐데','Hilde'],sk:[
+  {t:[['공격력 +15%','방어력 +10%'],['Attack +15%','Defense +10%']],e:[{o:102,v:15},{o:112,v:10}]},
+  {t:[['25% 확률: 피해 2배'],['25% chance: double damage']],e:[{o:'x-hilde',v:100,p:25}]},
+  {t:[['40% 확률: 받는 피해 −50%'],['40% chance: damage taken −50%']],e:[{o:111,v:50,p:40}]}]},
+ petra:{n:['페라','Petra'],sk:[
+  {t:[['50% 확률로','적 받는 피해 +50%'],['50% chance:','enemy dmg taken +50%']],e:[{o:211,v:50,p:50}]},
+  {t:[['50% 확률: 공격력 +50%'],['50% chance: attack +50%']],e:[{o:102,v:50,p:50}]},
+  {t:[['40% 확률: 받는 피해 −50%'],['40% chance: damage taken −50%']],e:[{o:111,v:50,p:40}]}]},
+ sophia:{n:['소피아','Sophia'],sk:[
+  {t:[['40% 확률로','받는 피해 −50%'],['40% chance:','damage taken −50%']],e:[{o:111,v:50,p:40}]},
+  {t:[['공포 부여: 기병 피해 +200%'],['Terror: cavalry damage +200%']],x:1},
+  {t:[['공포 대상에게 주는 피해 +75%'],['Damage to Terrified targets +75%']],x:1}]},
+ charles:{n:['찰스','Charles'],sk:[
+  {t:[['적 파괴력 −20%'],['Enemy lethality −20%']],e:[{o:203,v:20}]},
+  {t:[['받는 피해 −20%'],['Damage taken −20%']],e:[{o:111,v:20}]},
+  {t:[['생명력 +25%'],['Health +25%']],e:[{o:113,v:25}]}]},
+ triton:{n:['트리톤','Triton'],sk:[
+  {t:[['방어력 +25%'],['Defense +25%']],e:[{o:112,v:25}]},
+  {t:[['스킬 피해 +30%'],['Skill damage +30%']],x:1},
+  {t:[['생명력 +20% (기병·궁병은 +30%)'],['Health +20% (cav/archers +30%)']],e:[{o:113,v:20}]}]},
+ saul:{n:['살로','Saul'],sk:[
+  {t:[['방어력 +10%','생명력 +15%'],['Defense +10%','Health +15%']],e:[{o:112,v:10},{o:113,v:15}]},
+  {t:[['파괴력 +25%'],['Lethality +25%']],e:[{o:101,v:25}]}]}
+};
+var HR_ORDER=['thrud','chenko','amane','weewoo','hilde','petra','saul','triton','sophia','charles'];
+var HR_OFF={101:1,102:1,103:1,211:1,212:1};
+var HR_OPN={101:['파괴','Leth.'],102:['공격','Atk'],211:['적 받는 피해','Enemy dmg taken'],212:['적 방어 감소','Enemy def down'],111:['피해감소','Dmg red.'],112:['방어','Def'],113:['생명','HP'],201:['적 피해 약화','Enemy dmg down'],202:['적 공격 감소','Enemy atk down'],203:['적 파괴 감소','Enemy leth. down'],x:['추가 피해','Extra dmg']};
+var HR_C=['bal','atk','max','def'],HR_CN={bal:'금색',atk:'빨강',max:'진한 빨강',def:'파랑'};
+var HR_T={team:[['추천 영웅 · 팀원용','Recommended heroes · Members'],['집결에 태우는 첫 번째 영웅 4명','First hero of the 4 joiners'],'팀장·부팀장·팀원에게 보입니다 (프리롤 제외)'],
+          lead:[['추천 영웅 · 집결장용','Recommended heroes · Rally leaders'],['집결장 영웅 3명','The rally leader\'s 3 heroes'],'팀장과 프리롤에게 보입니다']};
+function hrDefault(){function s(l,c,h){return {id:uid(),label:l,c:c,on:false,h:h}}
+  return {team:[s('밸런스형','bal',['thrud','chenko','saul','hilde']),s('공격형','atk',['thrud','thrud','chenko','petra']),s('극딜형','max',['petra','chenko','weewoo','weewoo']),
+                s('안정 극딜','atk',['chenko','chenko','amane','amane']),s('수비형','def',['triton','thrud','hilde','hilde'])],
+          lead:[s('공격용','atk',['charles','petra','weewoo']),s('수비용','def',['charles','sophia','weewoo']),s('밸런스용','bal',['','',''])]}}
+function hrInit(){var R=S.heroRec;if(!R||typeof R!=='object'||Array.isArray(R))R=S.heroRec=hrDefault();
+  ['team','lead'].forEach(function(k){if(!Array.isArray(R[k]))R[k]=[];var n=k==='team'?4:3;R[k].forEach(function(r){if(!r.id)r.id=uid();if(!Array.isArray(r.h))r.h=[];while(r.h.length<n)r.h.push('');r.h.length=n;if(HR_C.indexOf(r.c)<0)r.c='bal'})});return R}
+/* 조합 계산: 확률 스킬은 켜짐/꺼짐 모든 경우를 따져 평균·최저·최고를 냄. 같은 영웅의 확률 스킬은 여러 명이 가져와도 한 번만 */
+function hrCalc(kind,ids){var fix={},ch=[],seen={};
+  ids.forEach(function(id){var H=HR[id];if(!H)return;(kind==='team'?H.sk.slice(0,1):H.sk).forEach(function(s,si){if(s.x)return;(s.e||[]).forEach(function(f,fi){
+    if(f.p){var k=id+'.'+si+'.'+fi;if(seen[k])return;seen[k]=1;ch.push(f)}else fix[f.o]=(fix[f.o]||0)+f.v})})});
+  function isOff(k){return !!HR_OFF[k]||String(k).charAt(0)==='x'}
+  var n=ch.length,R={o:[1e9,0,-1e9],t:[1e9,0,-1e9],p:0,chance:n>0,any:Object.keys(fix).length+n>0};
+  for(var s=0;s<(1<<n);s++){var pr=1,ops={},o=1,d=1;Object.keys(fix).forEach(function(k){ops[k]=fix[k]});
+    ch.forEach(function(f,i){var on=(s>>i)&1;pr*=on?f.p/100:1-f.p/100;if(on)ops[f.o]=(ops[f.o]||0)+f.v});
+    Object.keys(ops).forEach(function(k){var m=1+ops[k]/100;if(isOff(k))o*=m;else d*=m});
+    var tk=1/d;R.o[1]+=pr*o;R.t[1]+=pr*tk;R.p+=pr*o*d;R.o[0]=Math.min(R.o[0],o);R.o[2]=Math.max(R.o[2],o);R.t[0]=Math.min(R.t[0],tk);R.t[2]=Math.max(R.t[2],tk)}
+  var cs={};ch.forEach(function(f){cs[f.o]=(cs[f.o]||0)+f.v});var en=lang==='en'&&!editing?1:0,off=[],def=[];
+  Object.keys(fix).concat(Object.keys(cs).filter(function(k){return !(k in fix)})).forEach(function(k){var f=fix[k]||0,c=cs[k]||0,nm=(HR_OPN[k]||HR_OPN.x)[en];
+    (isOff(k)?off:def).push(nm+' '+(c?f+'~'+(f+c):f)+'%')});
+  R.off=off;R.def=def;return R}
+function hrPct(x){var v=Math.round((x-1)*100);return (v>0?'+':v<0?'−':'±')+Math.abs(v)+'%'}
+function hrTile(kind,list,ri,hi,id){var en=lang==='en'&&!editing?1:0,H=HR[id],lines='';
+  if(H){if(kind==='team')lines=H.sk[0].t[en].map(function(x){return '<i>'+esc(x)+'</i>'}).join('');
+    else lines=H.sk.map(function(s){return '<i class="'+(s.x?'cx':'')+'">'+esc(s.t[en].join(/확률로$|chance:$/.test(s.t[en][0])?' ':' · '))+'</i>'}).join('')}
+  var pic=H?'<img alt="" src="heroes/'+id+'.png">':'<span class="hr-ph">?</span>';
+  var nm=editing?'<select data-hrh="'+list+'|'+ri+'|'+hi+'" aria-label="영웅 선택"><option value="">(비움)</option>'+HR_ORDER.map(function(k){return '<option value="'+k+'"'+(k===id?' selected':'')+'>'+HR[k].n[0]+'</option>'}).join('')+'</select>'
+    :'<b>'+(H?esc(H.n[en]):'—')+'</b>';
+  return '<div class="hr-h">'+pic+nm+lines+'</div>'}
+function hrRow(kind,r,i){var en=lang==='en'&&!editing?1:0,c=hrCalc(kind,r.h),off=r.on===false;
+  var head='<div class="hr-l">'+(editing?'<span class="hr-tag">'+E('heroRec.'+kind+'.'+i+'.label')+'</span>':'<span class="hr-tag">'+esc(r.label)+'</span>')+
+    (c.chance?'<span class="hr-dice">🎲 '+(en?'Chance':'확률형')+'</span>':'')+(off&&!editing?'<span class="hr-hid">숨김 · 관리자에게만 보임</span>':'')+
+    (editing?'<span class="hr-tools"><button type="button" class="hr-b'+(off?'':' on')+'" data-hr="on|'+kind+'|'+i+'" title="팀원 화면에 이 세트를 보일지 정합니다">'+(off?'숨김':'표시 중')+'</button>'+
+      '<button type="button" class="hr-b" data-hr="c|'+kind+'|'+i+'" title="이름표 색 바꾸기">색</button>'+(i?'<button type="button" class="hr-b" data-hr="up|'+kind+'|'+i+'" title="위로 올리기">↑</button>':'')+
+      '<button type="button" class="hr-b x" data-hr="del|'+kind+'|'+i+'" aria-label="세트 삭제">×</button></span>':'')+'</div>';
+  var sum='';
+  if(c.any){var oR=c.chance&&c.o[2]-c.o[0]>.004,tR=c.chance&&c.t[2]-c.t[0]>.004;
+    sum='<div class="hr-sum"><div><small>'+(en?'Damage dealt':'주는 피해')+(oR?'<u>'+(en?'avg':'평균')+'</u>':'')+'</small><b class="up">'+hrPct(c.o[1])+'</b>'+(oR?'<em>'+hrPct(c.o[0])+' ~ '+hrPct(c.o[2])+'</em>':'')+'</div>'+
+      '<div><small>'+(en?'Damage taken':'받는 피해')+(tR?'<u>'+(en?'avg':'평균')+'</u>':'')+'</small><b class="dn">'+hrPct(c.t[1])+'</b>'+(tR?'<em>'+hrPct(c.t[2])+' ~ '+hrPct(c.t[0])+'</em>':'')+'</div>'+
+      '<div class="pr"><small>'+(en?'Overall':'종합 효율')+'</small><b>×'+c.p.toFixed(2)+'</b></div>'+
+      '<p>'+esc(c.off.join(' × '))+(c.off.length&&c.def.length?' &nbsp;|&nbsp; ':'')+esc(c.def.join(' × '))+'</p></div>'}
+  return '<div class="hr-r c-'+r.c+(off?' off':'')+'">'+head+'<div class="hr-hs">'+r.h.map(function(id,hi){return hrTile(kind,kind,i,hi,id)}).join('')+'</div>'+sum+'</div>'}
+function hrCard(kind){var R=hrInit(),en=lang==='en'&&!editing?1:0,T=HR_T[kind],rows=R[kind].map(function(r,i){return (editing||admin||r.on!==false)?hrRow(kind,r,i):''}).join('');
+  if(!rows&&!editing)return '';
+  return '<section class="hrc k-'+kind+'"><h3>'+T[0][en]+'<em>'+T[1][en]+'</em></h3>'+((admin||editing)?'<div class="hr-who">'+T[2]+(editing?' · "표시 중"인 세트만 보입니다':'')+'</div>':'')+rows+
+    (editing?'<button type="button" class="hr-add" data-hr="add|'+kind+'|0">+ 세트 추가</button>':'')+
+    '<div class="hr-note">'+(en?'Expedition skills at Lv 5. Same kind adds, different kinds multiply. Overall = dealt × damage reduction (higher is better).':'원정 스킬 5레벨 기준 · 같은 종류는 더하고 다른 종류는 곱함 · 종합 효율 = 주는 피해 × 피해 감소 (클수록 좋음)')+(kind==='lead'?(en?' Dim lines are conditional and not counted.':' · 흐린 줄은 조건부라 합산에서 뺌'):'')+'</div></section>'}
+/* 누가 무엇을 보나: 관리자 = 둘 다 / 프리롤 = 집결장용 / 팀장 = 둘 다 / 부팀장·팀원·대체 = 팀원용 */
+function hrHtml(){if(admin||editing)return hrCard('team')+hrCard('lead');
+  var kd='';if(me)people().forEach(function(p){if(p.r.id===me)kd=p.kind});
+  if(myTeam==='F'||kd==='free')return hrCard('lead');
+  if(myTeam==='S')return hrCard('team');
+  return hrCard('team')+(kd==='lead'?hrCard('lead'):'')}
+root.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-hr]');if(!b||!editing)return;e.preventDefault();
+  var a=b.dataset.hr.split('|'),L=hrInit()[a[1]],i=+a[2];
+  if(a[0]==='add')L.push({id:uid(),label:'새 세트',c:'bal',on:false,h:a[1]==='team'?['','','','']:['','','']});
+  else if(a[0]==='del')L.splice(i,1);
+  else if(a[0]==='on')L[i].on=L[i].on===false;
+  else if(a[0]==='c')L[i].c=HR_C[(HR_C.indexOf(L[i].c)+1)%HR_C.length];
+  else if(a[0]==='up'&&i>0){var t0=L[i-1];L[i-1]=L[i];L[i]=t0}
+  dirty();render()});
+root.addEventListener('change',function(e){var t=e.target;if(!editing||!t.dataset||!t.dataset.hrh)return;var a=t.dataset.hrh.split('|');hrInit()[a[0]][+a[1]].h[+a[2]]=t.value;dirty();render()});
 root.addEventListener('change',function(e){var t=e.target;
   if(t.id==='who'){freeOn=false;chipTeam=null;if(t.value==='all'){me=null;sel=null}else if(t.value==='none'){sel=new Set()}else if(t.value.indexOf('T:')===0){me=t.value;var tq7=S.teams.filter(function(x){return x.c===me.slice(2)})[0];sel=new Set([me].concat(tq7?tq7.rows.map(function(r){return r.id}):[]))}else if(t.value!=='multi'){me=t.value;sel=new Set([me])}saveMe();render();return}
   if(t.dataset&&t.dataset.round!=null&&editing){S.missions[+t.dataset.round].round=+t.value;dirty();render()}});
