@@ -31,7 +31,16 @@ window.KVK_DATA = { kingdoms:[737,777], months:[ // months는 최신순 — 새 
 3. **연맹 랭킹 스샷은 필터 확인 필수**: 스테이지별(I~V) vs 누적(격자 아이콘) — **누적 기준으로 통일**, 혼재 시 누적만 사용.
 4. OCR 규칙: 스샷 하단의 고정 골드행(본인 JASON, 매 스샷 반복)은 제외하되, 스크롤 목록 안의 실제 순위 행은 포함 / 잘린 행은 겹치는 스샷에서 취득 / 각 행 # 배지의 실제 왕국번호 기록 / 순위(rank)로 중복 제거 후 1~200 연속성 검증.
 5. 이름 정리 관례: ✟·࿐ 제거, 전각영문→ASCII(NFKC), 공백 정리 (예: "✟ＪＡＳＯＮ✟"→"JASON").
-6. data.js months 맨 앞에 새 달 삽입 → node로 파싱 검증(`window={}` 주입 후 require) → 브라우저/헤드리스로 kvk.html 열어 월 드롭다운·상대칩·행수·JS에러 확인 → commit+push.
+6. data.js months 맨 앞에 새 달 삽입 → `node scripts/validate-data.mjs --alliances <연맹 수>` 통과 확인 → commit+push.
+
+### 데이터 검증 스크립트 — `scripts/validate-data.mjs`
+리포 루트에서 `node scripts/validate-data.mjs` (오류 있으면 종료 코드 1). 검사 항목:
+1. data.js 파싱(문법·실행 오류) / 2. 스키마·필드 타입, id `YYYY-MM`·label `YYYY년 M월` 일치, months 최신순·중복 없음
+3. **기존 달 불변**: git 기준(기본 `origin/main`, 없으면 `HEAD`)의 data.js와 비교해 이미 있던 달이 한 글자라도 바뀌면 오류. 기준에 없던 달 = "새 달"
+4. **대상 달 정밀 검사**(새 달, 없으면 맨 앞 달): 개인 1~200위 누락·중복 없음(누락 구간 표시), 점수가 순위대로 내림차순(OCR 오독 감지), 상대 서버가 #737 외 정확히 하나, 연맹 중복 없음, 이름 정리 관례(✟·࿐·전각문자·중복 공백), in200 입력값 vs 개인 데이터 계산 비교(경고)
+5. kvk.html 헤드리스(playwright 있을 때만): 월 드롭다운 = data.js, 대상 달 상대 칩·연맹/개인 행 수, JS 오류 없음. playwright가 없으면 경고 후 건너뜀
+- 옵션: `--alliances N`(새 달 연맹 수 확인) / `--month YYYY-MM`(대상 달 지정, 여러 번) / `--partial`(개인 순위 일부만 있는 달 — 누락을 경고로) / `--allow-change YYYY-MM`(예전 달 보완 입력 시 그 달 변경 허용) / `--base <ref>` / `--no-browser`
+- 예: 9월 추가 때 → `node scripts/validate-data.mjs --alliances 12`. 9월에 전투력 보완 → `--allow-change 2026-09`.
 
 ### KvK 데이터 현황 (모두 2026년)
 - **2026-09**: 연맹 12개(KvK만; 전투력·멤버 미확보), 개인 200명 완비. 상대 **#658**. 737=KOR/GGw/DOM/IMK/ICE, 658=MAD/GEA/END/WGL/AXE/EGL/DnD. 개인 1위 GEA Northurne 537M, JASON 6위 109M. in200 737=114 vs 86.
