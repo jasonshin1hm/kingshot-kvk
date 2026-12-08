@@ -220,6 +220,10 @@
   const fmt=n=>Math.round(n).toLocaleString('ko-KR');
   const won=n=>'₩'+fmt(n);
   const D=EV.days;
+  // items.js 에 없는 아이템이 이벤트에 나와도 깨지지 않게 (이름=id, 아이콘 없음)
+  const itemOf=s=>ITEMS[s.item]||{name:s.item,icon:''};
+  const shortName=p=>p.name.replace(/\s*\S+ 코인 패키지/,'');   // "일반 모험 코인 패키지 1" → "일반 1"
+  const DP=EV.doublePack&&EV.doublePack.price?EV.doublePack:null; // 보상2배 패키지 (없는 이벤트면 토글 숨김)
   EV.shop.forEach((s,i)=>{s.idx=i; s.cap = s.type==='hot' ? (s.daily||1)*D : (s.stock||9999);});
 
   /* ---------- 무료 코인 ---------- */
@@ -236,14 +240,15 @@
     const f=freeCoins(); const bonus=shellBonus(f.shell); const nt=nextTier(f.shell);
     $('#daysLbl').textContent=`${D}일 기준`;
     $('#ledger').innerHTML=`
-      <div class="k">무료 모험 코인 패키지 (${EV.freeDaily.coin}×${D}일)</div><div class="v">${fmt(f.free)}</div>
+      <div class="k">무료 코인 패키지 (${EV.freeDaily.coin}×${D}일)</div><div class="v">${fmt(f.free)}</div>
       <div class="k">일일 특수훈련 (${EV.dailyQuest.coin}×${D}일${dbl?' ×2':''})</div><div class="v">${fmt(f.quest)}</div>
-      <div class="k">여정 속 나그네 (최대 달성)</div><div class="v">${fmt(f.jour)}</div>
+      <div class="k">${EV.journey.name||'여정 보상'} (최대 달성)</div><div class="v">${fmt(f.jour)}</div>
       <div class="k">상점포인트 보상 (조개 ${fmt(f.shell)}개${nt?` · 다음 구간 ${fmt(nt.shell)}`:''})</div><div class="v">${fmt(bonus)}</div>
       <div class="k tot">무료 코인 합계</div><div class="v tot">${fmt(f.coin+bonus)}</div>`;
     const extra=EV.dailyQuest.coin*D;
-    $('#dblNote').textContent=`+${extra}코인 / ${won(EV.doublePack.price)} (${fmt(EV.doublePack.price/extra)}원/코인)`;
+    if(DP) $('#dblNote').textContent=`+${extra}코인 / ${won(DP.price)} (${fmt(DP.price/extra)}원/코인)`;
   }
+  if(!DP) $('#dbl').closest('.toggle').style.display='none';
   $('#dbl').addEventListener('change',e=>{dbl=e.target.checked;renderLedger();renderGoal();renderBudget();});
 
   /* ---------- 패키지 조합 탐색 ---------- */
@@ -272,14 +277,21 @@
     const tot=totalCoin(cb), diff=tot-target, f=freeCoins();
     const rows=packList(cb).map(x=>`<li><span>${x.p.name} <span class="d">×${x.c}</span></span><b>${won(x.p.price*x.c)}</b></li>`).join('')
       || '<li><span class="d">패키지 구매 없음</span></li>';
-    const cost=cb.cost+(dbl?EV.doublePack.price:0);
+    const cost=cb.cost+(dbl?DP.price:0);
     return `<div class="plan ${cls==='fit'?'best':''}">
       <span class="tag ${cls}">${tag}</span>
       <div class="price">${won(cost)}<small>${title}</small></div>
-      <ul>${rows}${dbl?`<li><span>보상2배 패키지</span><b>${won(EV.doublePack.price)}</b></li>`:''}</ul>
+      <ul>${rows}${dbl?`<li><span>보상2배 패키지</span><b>${won(DP.price)}</b></li>`:''}</ul>
       <div class="foot"><span>코인 ${fmt(tot)} <span class="d">(패키지 ${fmt(cb.coin)} + 무료 ${fmt(tot-cb.coin)} · 조개 ${fmt(f.shell+cb.shell)})</span></span>
         <span class="${diff<0?'neg':'pos'}">${diff<0?'부족 '+fmt(-diff):'남음 '+fmt(diff)}</span></div>
       ${extra||''}</div>`;
+  }
+
+  // "각 매일 1회(레전드 3회) × 5일" — 패키지 daily 값에서 만듦
+  function limitText(){
+    const base=EV.packages[0].daily||1;
+    const ex=EV.packages.filter(p=>(p.daily||1)!==base).map(p=>`${shortName(p)} ${p.daily||1}회`);
+    return `각 매일 ${base}회${ex.length?`(${ex.join(', ')})`:''} × ${D}일`;
   }
 
   /* ---------- 모드 1 ---------- */
@@ -291,7 +303,7 @@
   function renderGrid(){
     ['hot','rec','normal'].forEach(t=>{
       $('#g-'+t).innerHTML=EV.shop.filter(s=>s.type===t).map(s=>{
-        const it=ITEMS[s.item]||{name:s.item,icon:''}; const n=cart.get(s.idx)||0;
+        const it=itemOf(s); const n=cart.get(s.idx)||0;
         return `<button class="it ${n?'sel':''}" data-i="${s.idx}">
           ${t!=='normal'?`<span class="bd ${t}">${t==='hot'?'HOT':'추천'}</span>`:''}
           ${n?`<span class="cnt">${n}${unitOf(s)}</span>`:''}
@@ -310,8 +322,8 @@
   function renderGoal(){
     // 장바구니
     const rows=[...cart.entries()].map(([i,n])=>{
-      const s=EV.shop[i], it=ITEMS[s.item]; const max=s.type==='hot'?D:s.cap;
-      const sub=s.type==='hot'?`매일 ${s.daily}개 × ${n}일 = ${buysOf(s,n)}개 · 총 ${fmt(s.qty*buysOf(s,n))}${it.name}`:`${s.coin}코인 × ${n} · 총 ${fmt(s.qty*n)}${it.name} (한도 ${max})`;
+      const s=EV.shop[i], it=itemOf(s); const max=s.type==='hot'?D:s.cap;
+      const sub=s.type==='hot'?`매일 ${s.daily||1}개 × ${n}일 = ${buysOf(s,n)}개 · 총 ${fmt(s.qty*buysOf(s,n))}${it.name}`:`${s.coin}코인 × ${n} · 총 ${fmt(s.qty*n)}${it.name} (한도 ${max})`;
       return `<div class="ci"><img src="${it.icon}" alt=""><div class="t"><b>${it.name} <span class="bd ${s.type}" style="font-size:9px;padding:1px 5px;border-radius:6px;color:#fff;${s.type==='normal'?'display:none':''}">${s.type==='hot'?'HOT':'추천'}</span></b><small>${sub}</small></div>
         <div class="step"><button data-d="-1" data-i="${i}">−</button><input data-i="${i}" type="number" value="${n}" min="0" max="${max}"><button data-d="1" data-i="${i}">+</button><span class="u">${unitOf(s)}</span><button class="mx" data-max="${max}" data-i="${i}" title="최대">MAX</button></div>
         <div class="sum">${fmt(coinOf(s,n))}</div></div>`;
@@ -340,6 +352,12 @@
     }
     suff.sort((a,b)=>a.cb.cost-b.cb.cost||a.tot-b.tot);
     const A=suff[0];
+    if(!A){ // 패키지를 한도까지 다 사도 목표 코인에 못 미침 → 최대 구매안만 표시
+      lack.sort((a,b)=>b.tot-a.tot||a.cb.cost-b.cb.cost);
+      $('#goalPlans').innerHTML=planHTML('패키지 한도 초과','less','한도까지 전부 구매',lack[0].cb,target);
+      $('#goalHint').textContent=`패키지를 한도(${limitText()})까지 모두 사도 ${fmt(target-lack[0].tot)}코인이 부족합니다. 담은 상품을 줄여 주세요.`;
+      return;
+    }
     // B: A보다 조개 구간을 하나 더 넘기는 최저가 (누적 보상 코인 추가 획득)
     const fs=freeCoins().shell, aShell=fs+A.cb.shell, nt=nextTier(aShell);
     const B=nt? suff.find(x=>fs+x.cb.shell>=nt.shell) : null;
@@ -350,20 +368,28 @@
     if(B) html+=planHTML(`B · 조개 ${fmt(nt.shell)} 구간 달성`,'more',`+${fmt(nt.coin)}코인 보상 확보`,B.cb,target);
     if(C) html+=planHTML('C · 부족안','less','한 단계 아래로',C.cb,target);
     $('#goalPlans').innerHTML=html;
-    $('#goalHint').textContent=`패키지 구매 한도: 각 매일 1회(레전드 3회) × ${D}일. 코인당 가격: 1,500원 팩 75원 → 3,000원 75원 → 7,500원 94원 → 15,000원 125원 → 30,000원 150원 → 79,000원 158원 → 149,000원 149원. 싼 팩부터 한도까지 채우는 게 기본이고, 조개 누적 보상 구간(2,000·3,000·5,000)을 넘기는지에 따라 총액이 갈립니다.`;
+    const per=EV.packages.map(p=>`${fmt(p.price)}원 팩 ${fmt(p.price/p.coin)}원`).join(' → ');
+    const tiers=EV.shellTiers.map(t=>fmt(t.shell)).join('·');
+    $('#goalHint').textContent=`패키지 구매 한도: ${limitText()}. 코인당 가격: ${per}. 싼 팩부터 한도까지 채우는 게 기본이고, 조개 누적 보상 구간(${tiers})을 넘기는지에 따라 총액이 갈립니다.`;
   }
 
   /* ---------- 모드 2 ---------- */
   let budget=200000, scope='hot', bestCB=null;
   function renderBudget(){
-    const b=Math.max(0,budget-(dbl?EV.doublePack.price:0));
+    if(dbl&&budget<DP.price){ // 보상2배 패키지조차 못 삼 → 무료 코인만으로 계산
+      bestCB=null;
+      dbl=false; const f=freeCoins(), tot=f.coin+shellBonus(f.shell); dbl=true;
+      $('#budgetPack').innerHTML=`<div class="plan"><span class="tag less">예산 부족</span><div class="hint">예산 ${won(budget)}이 보상2배 패키지(${won(DP.price)})보다 적습니다. 아래는 무료 코인 ${fmt(tot)}개만으로 계산한 결과입니다.</div></div>`;
+      renderBuy(tot); return;
+    }
+    const b=Math.max(0,budget-(dbl?DP.price:0));
     let best=null;
     for(const cb of combos(1e12,b)){
       const tot=totalCoin(cb);
       if(!best||tot>best.tot||(tot===best.tot&&cb.cost<best.cb.cost)) best={cb,tot};
     }
     bestCB=best;
-    const remain=budget-best.cb.cost-(dbl?EV.doublePack.price:0);
+    const remain=budget-best.cb.cost-(dbl?DP.price:0);
     $('#budgetPack').innerHTML=planHTML('예산 내 최대 코인','fit',`예산 ${won(budget)}`,best.cb,0,
       `<div class="hint">남는 예산 ${won(remain)} · 패키지 코인당 ${best.cb.coin?(Math.round(best.cb.cost/best.cb.coin*10)/10).toLocaleString('ko-KR'):'-'}원</div>`)
       .replace(/<span class="(neg|pos)">.*?<\/span>/,'');
@@ -373,9 +399,9 @@
     $('#buyCoinLbl').textContent=`${fmt(coins)}코인`;
     const list=EV.shop.filter(s=>scope==='all'||s.type==='hot'||(scope==='rec'&&s.type==='rec'))
       .sort((a,b)=>{const o={hot:0,rec:1,normal:2}; return o[a.type]-o[b.type]||(a.type==='normal'?a.coin-b.coin:0)||a.idx-b.idx;});
-    let left=coins, rows=[], used=0;
+    let left=coins, rows=[], used=0, allCapped=true;
     for(const s of list){
-      const it=ITEMS[s.item]; const can=Math.min(s.cap,Math.floor(left/s.coin)); if(can<=0) continue;
+      const it=itemOf(s); const can=Math.min(s.cap,Math.floor(left/s.coin)); if(can<s.cap) allCapped=false; if(can<=0) continue;
       const partial=can<s.cap; left-=can*s.coin; used+=can*s.coin;
       rows.push(`<tr><td class="l"><img src="${it.icon}" alt="">${it.name}${s.type!=='normal'?`<span class="bd ${s.type}">${s.type==='hot'?'HOT':'추천'}</span>`:''}</td>
         <td>${can}${partial?`<span class="part"> /${s.cap}</span>`:` /${s.cap}`}</td><td>${fmt(can*s.qty)}</td><td>${fmt(can*s.coin)}</td></tr>`);
@@ -388,12 +414,13 @@
     let msg=`이 범위를 <b>전부</b> 사려면 ${fmt(capCoin)}코인`;
     if(need<=0) msg+=' — 무료 코인만으로 충분';
     else{ let best=null; for(const cb of combos(need+2500)){ const t=totalCoin(cb); if(t>=capCoin&&(!best||cb.cost<best.cb.cost||(cb.cost===best.cb.cost&&t<best.tot))) best={cb,tot:t}; }
-      if(best) msg+=` — 최소 <b>${won(best.cb.cost)}</b> (${packList(best.cb).map(x=>x.p.name.replace(' 모험 코인 패키지','')+'×'+x.c).join(', ')})`; }
-    $('#capNote').innerHTML=msg+(left>0?`<br>지금 예산은 이 범위 한도를 넘습니다. 남는 ${fmt(left)}코인은 다른 범위나 다음 이벤트용.`:'');
+      if(best) msg+=` — 최소 <b>${won(best.cb.cost+(dbl?DP.price:0))}</b> (${packList(best.cb).map(x=>shortName(x.p)+'×'+x.c).concat(dbl?['보상2배']:[]).join(', ')})`;
+      else msg+=` — 패키지를 한도(${limitText()})까지 모두 사도 부족`; }
+    $('#capNote').innerHTML=msg+(allCapped&&left>0?`<br>지금 예산은 이 범위 한도를 넘습니다. 남는 ${fmt(left)}코인은 다른 범위나 다음 이벤트용.`:'');
   }
   $('#budget').addEventListener('input',e=>{budget=+e.target.value||0;$$('.chips .chip').forEach(c=>c.classList.toggle('on',+c.dataset.b===budget));renderBudget();});
   $$('.chips .chip').forEach(c=>c.addEventListener('click',()=>{budget=+c.dataset.b;$('#budget').value=budget;$$('.chips .chip').forEach(x=>x.classList.toggle('on',x===c));renderBudget();}));
-  $$('.scope .chip').forEach(c=>c.addEventListener('click',()=>{scope=c.dataset.scope;$$('.scope .chip').forEach(x=>x.classList.toggle('on',x===c));if(bestCB)renderBuy(bestCB.tot);}));
+  $$('.scope .chip').forEach(c=>c.addEventListener('click',()=>{scope=c.dataset.scope;$$('.scope .chip').forEach(x=>x.classList.toggle('on',x===c));renderBudget();}));
 
   /* ---------- 탭 ---------- */
   $$('.tabs .tab').forEach(t=>t.addEventListener('click',()=>{
